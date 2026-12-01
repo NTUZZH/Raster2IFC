@@ -1,0 +1,391 @@
+{
+ "rule": "the space-completeness rule of 2026-10-27 with the closing-rule amendment, applied unchanged: interior = the pixels of the clean 1024 canvas that are neither ink (ground-truth walls, doors and windows) nor outside, where outside = the flood from the four canvas corners through the pixels left unsealed by a 25 px square dilation of the ink, grown back by the same 25 px square (l5/eval/ignore.py). coverage = share of the interior that carries a ground-truth space, on the tier0 clean label at the storey's natural scale (the same sheet the benchmark file uses; reproduced on all 52 benchmark storeys). spaces_complete = coverage >= 0.5; a storey with spaces_complete false keeps its wall and opening scores and the room class ignores the interior area without a space. excluded = the building's source walls carry no solid geometry, so the sheets do not show its walls (operational test: fewer than half of the IfcWall entities carry a solid body representation).",
+ "wall_bodies": {
+  "tuwien_custom_escape_test": "151 of 151 IfcWall entities carry a solid body representation",
+  "nibs_office_building": "487 of 487 IfcWall entities carry a solid body representation",
+  "lake_kegonsa_home": "184 of 184 IfcWall entities carry a solid body representation",
+  "munich_terraced_house": "83 of 83 IfcWall entities carry a solid body representation",
+  "kit_haus_g_h": "60 of 60 IfcWall entities carry a solid body representation"
+ },
+ "excluded_buildings": {},
+ "storeys": {
+  "lake_kegonsa_home/storey_1": {
+   "coverage": 0.366,
+   "interior_px": 24797,
+   "spaces_complete": false,
+   "label": "tier0/200/clean",
+   "walls": {
+    "ifc_walls_on_storey": 63,
+    "gt_walls": [
+     68
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      39,
+      26
+     ]
+    ],
+    "skipped_elements": [
+     17
+    ],
+    "gt_walls_share": 1.079
+   }
+  },
+  "lake_kegonsa_home/storey_3": {
+   "coverage": 0.117,
+   "interior_px": 24606,
+   "spaces_complete": false,
+   "label": "tier0/200/clean",
+   "walls": {
+    "ifc_walls_on_storey": 27,
+    "gt_walls": [
+     54,
+     55
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      44,
+      7
+     ]
+    ],
+    "skipped_elements": [
+     7
+    ],
+    "gt_walls_share": 2.037
+   }
+  },
+  "lake_kegonsa_home/storey_6": {
+   "coverage": 0.554,
+   "interior_px": 21784,
+   "spaces_complete": true,
+   "label": "tier0/200/clean",
+   "walls": {
+    "ifc_walls_on_storey": 43,
+    "gt_walls": [
+     66
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      56,
+      1
+     ]
+    ],
+    "skipped_elements": [
+     2
+    ],
+    "gt_walls_share": 1.535
+   }
+  },
+  "lake_kegonsa_home/storey_7": {
+   "coverage": 0.38,
+   "interior_px": 20703,
+   "spaces_complete": false,
+   "label": "tier0/200/clean",
+   "walls": {
+    "ifc_walls_on_storey": 10,
+    "gt_walls": [
+     53
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      49,
+      2
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 5.3
+   }
+  },
+  "munich_terraced_house/storey_3": {
+   "coverage": 0.278,
+   "interior_px": 87508,
+   "spaces_complete": false,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 10,
+    "gt_walls": [
+     18
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      18,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.8
+   }
+  },
+  "munich_terraced_house/storey_6": {
+   "coverage": 0.22,
+   "interior_px": 116117,
+   "spaces_complete": false,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 15,
+    "gt_walls": [
+     31
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      31,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 2.067
+   }
+  },
+  "munich_terraced_house/storey_9": {
+   "coverage": 0.277,
+   "interior_px": 88252,
+   "spaces_complete": false,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 13,
+    "gt_walls": [
+     21
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      21,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.615
+   }
+  },
+  "munich_terraced_house/storey_12": {
+   "coverage": 1.0,
+   "interior_px": 1857,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 9,
+    "gt_walls": [
+     13
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      12,
+      1
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.444
+   }
+  },
+  "nibs_office_building/storey_0": {
+   "coverage": 0.988,
+   "interior_px": 257297,
+   "spaces_complete": true,
+   "label": "tier0/200/clean",
+   "walls": {
+    "ifc_walls_on_storey": 262,
+    "gt_walls": [
+     262
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      259,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     3
+    ],
+    "gt_walls_share": 1.0
+   }
+  },
+  "nibs_office_building/storey_1": {
+   "coverage": 0.98,
+   "interior_px": 260917,
+   "spaces_complete": true,
+   "label": "tier0/200/clean",
+   "walls": {
+    "ifc_walls_on_storey": 215,
+    "gt_walls": [
+     215
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      212,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     3
+    ],
+    "gt_walls_share": 1.0
+   }
+  },
+  "tuwien_custom_escape_test/storey_1": {
+   "coverage": 0.999,
+   "interior_px": 210433,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 18,
+    "gt_walls": [
+     19
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      18,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.056
+   }
+  },
+  "tuwien_custom_escape_test/storey_2": {
+   "coverage": 0.987,
+   "interior_px": 208431,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 36,
+    "gt_walls": [
+     37,
+     39
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      36,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.083
+   }
+  },
+  "tuwien_custom_escape_test/storey_3": {
+   "coverage": 0.987,
+   "interior_px": 204391,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 42,
+    "gt_walls": [
+     43,
+     44
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      42,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.048
+   }
+  },
+  "tuwien_custom_escape_test/storey_4": {
+   "coverage": 0.987,
+   "interior_px": 204391,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 42,
+    "gt_walls": [
+     43,
+     44
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      42,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.048
+   }
+  },
+  "kit_haus_g_h/storey_0": {
+   "coverage": 0.995,
+   "interior_px": 62917,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 21,
+    "gt_walls": [
+     21
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      21,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.0
+   }
+  },
+  "kit_haus_g_h/storey_1": {
+   "coverage": 0.996,
+   "interior_px": 63311,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 15,
+    "gt_walls": [
+     16
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      15,
+      0
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.067
+   }
+  },
+  "kit_haus_g_h/storey_2": {
+   "coverage": 0.99,
+   "interior_px": 59934,
+   "spaces_complete": true,
+   "label": "tier0/100/clean",
+   "walls": {
+    "ifc_walls_on_storey": 20,
+    "gt_walls": [
+     20
+    ],
+    "walls_cut_and_below_cut": [
+     [
+      16,
+      4
+     ]
+    ],
+    "skipped_elements": [
+     0
+    ],
+    "gt_walls_share": 1.0
+   }
+  }
+ }
+}

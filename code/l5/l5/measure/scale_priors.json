@@ -1,0 +1,17 @@
+{
+ "version": "scale-priors-v1",
+ "_comment": "Priors of the drawing-scale estimator (l5/measure/scale_estimate.py). Every value is in natural-log space of metres (areas: square metres). m = building-level median, tau = spread of the building-level median between buildings, sigma = spread of single elements around their building's median (Student-t with nu degrees of freedom). Chosen on the 60 development sheets (4 storeys of 2 buildings: bs_duplex storeys 1-2, gni_student_building storeys 2-3, ground-truth state.json of the tier-1 sheets) and on the ranges named below; no test sheet was read.",
+ "grid": {"log_k_lo": 1.6094, "log_k_hi": 8.0064, "step": 0.002,
+          "note": "log px/m grid from 5 to 3000 px/m"},
+ "doors": {"m": -0.1015, "tau": 0.10, "sigma": 0.15, "nu": 3.0,
+           "note": "door opening, jamb to jamb. m = mean of the log median opening of the 4 development storeys (0.813, 0.864, 0.974, 0.974 m; 0.904 m), 3.4 % above the 0.85 m door rule of the detect prompt. tau 0.10 covers 0.74 to 1.10 m at two tau, which holds the 0.815 m minimum clear width of the 2010 ADA Standards for Accessible Design (404.2.3) plus frame and the 0.97 m openings of the development office building; sigma from the within-storey spread (0.10 to 0.29, MAD); nu = 3 so that double doors and sliding openings weigh little"},
+ "walls": {"m_int": -2.1203, "tau_int": 0.20, "m_ext": -1.2730, "tau_ext": 0.35, "sigma": 0.15, "nu": 3.0,
+           "p_ext_labelled": 0.85, "p_ext_other": 0.10, "p_ext_unknown": 0.30,
+           "note": "measured band width of a wall (guard t_measured_px). Two building-level medians: interior 0.12 m (geometric centre of 0.10 to 0.15 m; development storeys 0.10 and 0.12 m), exterior 0.28 m (geometric centre of 0.20 to 0.40 m; development storeys 0.20 and 0.42 m); tau 0.20 and 0.35 put these ranges at one tau. A wall is labelled exterior from the record geometry (scale_estimate.exterior_shares); p_ext = prior probability that a wall belongs to the exterior component"},
+ "windows": {"m": 0.5010, "tau": 0.50, "sigma": 0.60, "nu": 3.0,
+             "note": "window width; m = mean log median of the 4 development storeys (2.79, 0.82, 1.80, 1.80 m; 1.65 m); a weak cue, tau and sigma wide"},
+ "rooms": {"m": 2.4780, "tau": 0.50, "sigma": 0.80, "nu": 3.0,
+           "note": "floor area of an indoor room (log m2; enters as 2 log k); m = mean log median room area of the 4 development storeys (13.0, 6.9, 15.0, 15.0 m2; 11.9 m2). Names are not used: first-tier sheets print no room labels and the development storeys hold fewer than three labelled rooms of most names in more than one building"},
+ "model": {"scalebar": 0.005, "dimension": 0.01, "grid": 0.02, "doors": 0.25, "outlier_share": 0.05, "outlier_sigma": 1.0,
+           "note": "log-normal likelihood around the scale read by the model, by basis. scalebar 0.005: the 10 second-tier development sheets read within 0.1 to 0.5 %; dimension and grid: assumed twice and four times that; doors 0.25: the model's own door reading (10 first-tier development sheets: -10.8 to +25.5 %), loose because it measures the same doors as the door cue; basis none: no term. outlier_share of the weight sits in a wide component (sigma 1.0) so that one wrong reading cannot dominate"}
+}

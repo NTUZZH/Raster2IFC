@@ -1,0 +1,19 @@
+This image is a crop of an architectural floor plan (a horizontal section through the walls). It is {W} x {H} pixels; pixel coordinates have their origin at the top-left corner of this crop, x to the right and y downwards. {SCALEHINT}
+
+Drafting conventions on such plans:
+- Walls are thick dark or black bands or filled polygons, sometimes grey, sometimes drawn with two parallel outlines and diagonal hatching. Each band is a wall. Exterior walls are usually thicker than interior partitions.
+- Doors are an opening (a gap) in a wall band, usually with a swing arc and a door leaf line drawn inside the gap or beside it.
+- Windows sit inside a wall band and are drawn as thin double or triple parallel lines between two jambs, sometimes with a small tag. A window is NOT a separate wall, and the wall band is interrupted at the window and at door openings.
+- Columns are small solid or hatched squares or polygons.
+- Railings along the open edges of balconies, terraces and stair openings are drawn as a thin single or double line; trace each as a wall segment with kind "railing".
+- Ignore furniture, kitchen and bathroom fixtures, stair treads, door leaves and swing arcs, tags with leader lines, dimension strings, grid lines with their bubbles, room names, areas and other text, and the plan border.
+{ROOMHINT}
+Trace the geometry.
+- walls: one closed polygon per straight wall segment: the outline of the drawn band, from end to end of the band, given as its corner points (at least 4) in order around the outline. A bent or L-shaped wall is several polygons, one per straight segment. A wall band interrupted by a door or window opening is two polygons, one on each side of the opening. Where walls meet at a corner or a T-junction, let each polygon run to the far face of the wall it meets. kind is "wall" for a hatched, grey or solid band, "curtain" for a thin glazed facade strip, and "railing" for a railing line (outline the drawn line or line pair).
+- columns: the outline polygon of each free-standing column (not of the wall around it). Return an empty list if there are none.
+- rooms: for each labelled room, a closed polygon running along the INNER face of the walls that bound it, with the room name exactly as printed (without number and area, abbreviations kept as they are). Give unlabelled enclosed areas name null. Where a room is open to another one without a wall, close the polygon along the shortest plausible line. Mark balconies, terraces, porches, carports, yards and other unheated outdoor areas with "outdoor": true; every indoor room, including storage, sauna, hall and stair, gets "outdoor": false.
+- doors: for each door opening, the segment from one jamb to the other, running along the wall centerline across the opening.
+- windows: for each window, the segment from one jamb to the other, running along the wall centerline between the jambs.
+
+All coordinates in this crop's pixel frame, as integers. Reply with one compact JSON object and nothing else:
+{"walls": [{"id": 1, "polygon": [[x, y], [x, y], [x, y], [x, y]], "kind": "wall"}], "columns": [{"id": 1, "polygon": [[x, y], ...]}], "rooms": [{"id": 1, "name": "OH", "outdoor": false, "polygon": [[x, y], ...]}], "doors": [{"id": 1, "a": [x, y], "b": [x, y]}], "windows": [{"id": 1, "a": [x, y], "b": [x, y]}]}

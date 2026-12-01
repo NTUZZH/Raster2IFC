@@ -1,0 +1,91 @@
+{
+ "version": "fit-params-v1",
+ "fit": {
+  "steps": {
+   "value": {
+    "angle": false,
+    "recentre": true,
+    "thickness": true,
+    "pool": true,
+    "ends": false,
+    "merge": false
+   },
+   "note": "steps applied by default, chosen on the 40 development states: recentre, thickness and pool raise placement and thickness on the development sheets; angle and merge change no development wall; ends lowered precision and host accuracy slightly, so they stay switchable and off; drafting sheets only: on the 12 development scans and the 100 test scans the fit lowers the door and window IoU"
+  },
+  "stroke_tol_px": {
+   "value": 1.0,
+   "note": "a band at most ws + this wide is one outline stroke, not a wall band (0.5 px sampling plus antialiasing on each edge)"
+  },
+  "pairs": {
+   "value": true,
+   "note": "read an unhatched outlined wall from its two face strokes"
+  },
+  "agree_px": {
+   "value": 1.0,
+   "note": "a station agrees when its thickness lies within this many px of the median (the guard's agree_px)"
+  },
+  "min_stations": {
+   "value": 5,
+   "note": "fewest agreeing stations for a valid reading (the guard's min_stations)"
+  },
+  "min_share": {
+   "value": 0.25,
+   "note": "and at least this share of the wall's stations (openings excluded): the guard's min_valid. 0.3 / 0.5 / 0.7 gave 0.796 / 0.792 / 0.768 placement on the 40 development states, 0.25 gave 0.797"
+  },
+  "min_shift_px": {
+   "value": 0.25,
+   "note": "smallest axis move: half the 0.5 px sampling step across the wall"
+  },
+  "max_spread_px": {
+   "value": 1.0,
+   "note": "largest median absolute deviation of the agreeing station centres for a move"
+  },
+  "max_shift_band": {
+   "value": 0.5,
+   "note": "largest move as a share of the drawn band: the model's axis must lie inside the band it is moved onto"
+  },
+  "min_change_px": {
+   "value": 0.5,
+   "note": "smallest thickness change"
+  },
+  "hidden_pad": {
+   "value": 1.5,
+   "note": "a face point within this many px of another wall's or opening's band is a shared face (the verifier's hidden_pad)"
+  },
+  "snap_deg": {
+   "value": 2.0,
+   "note": "largest turn of a wall onto a dominant direction"
+  },
+  "min_junction_deg": {
+   "value": 30.0,
+   "note": "two walls meet at a junction only when their directions differ by at least this"
+  },
+  "close_frac": {
+   "value": 1.0,
+   "note": "largest end move as a multiple of the larger of the two thicknesses (plus close_abs_px)"
+  },
+  "close_abs_px": {
+   "value": 1.5,
+   "note": "see close_frac (the build's snap_abs_px)"
+  },
+  "ink_share": {
+   "value": 0.8,
+   "note": "share of stations that must show the wall's band over a closed gap (and at most 1 - this share beyond a trimmed end)"
+  },
+  "gap_frac": {
+   "value": 2.0,
+   "note": "merge: largest gap between two collinear pieces as a multiple of their thickness"
+  },
+  "reprobe": {
+   "value": [
+    2.0,
+    0.5
+   ],
+   "note": "when the reading at the record's thickness is invalid or outside the plausibility window, read again with the probe window of this many times the record's thickness (in this order); the new reading must lie inside the window of its own probe thickness"
+  },
+  "reprobe_centre": {
+   "value": 0.25,
+   "note": "and the record's axis must lie within this share of the new thickness of the band centre (the model put the wall on the line, only its thickness is off)"
+  }
+ }
+}

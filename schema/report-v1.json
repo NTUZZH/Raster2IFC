@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paperl5/schema/report-v1.json",
+  "title": "Verification report, version 1",
+  "description": "Per-element verdicts computed from the input drawing alone, for one plan of one sheet. The verdict names what the drawing supports; it never says the element is correct.",
+  "type": "object",
+  "required": ["version", "sheet_path", "plan_id", "geometry_sha1", "thresholds_sha1", "elements", "missed", "review_list", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {"const": "report-v1"},
+    "sheet_path": {"type": "string"},
+    "plan_id": {"type": "string"},
+    "geometry_sha1": {"type": "string", "description": "SHA-1 of the geometry state file this report was computed on"},
+    "thresholds_sha1": {"type": "string", "description": "SHA-1 of the verification threshold config file"},
+    "mode": {"type": "string", "enum": ["drafting", "scan"], "description": "drafting: the built IFC was rendered back with the project renderer in the sheet's tier and compared; scan: the elements were rasterised directly"},
+    "elements": {"type": "array", "items": {"$ref": "#/$defs/element"}},
+    "missed": {"type": "array", "items": {
+      "type": "object", "required": ["box", "ink_px"], "additionalProperties": true,
+      "properties": {"box": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}, "ink_px": {"type": "integer"}, "note": {"type": ["string", "null"]}}
+    }, "description": "unexplained-ink regions inside the building box, sheet pixels, possible missed elements"},
+    "review_list": {"type": "array", "items": {"type": "string"}, "description": "ids of every element whose verdict is not 'supported', ordered by severity (unsupported first), then the missed boxes by ink area"},
+    "summary": {"type": "object", "additionalProperties": true, "description": "counts per class and verdict; review_list length; unexplained ink share"}
+  },
+  "$defs": {
+    "element": {
+      "type": "object", "required": ["id", "class", "verdict", "score", "evidence"], "additionalProperties": true,
+      "properties": {
+        "id": {"type": "string"},
+        "class": {"type": "string", "enum": ["wall", "column", "door", "window", "room"]},
+        "verdict": {"type": "string", "enum": ["supported", "suspect_thickness", "suspect_position", "unsupported"]},
+        "score": {"type": "number", "minimum": 0, "maximum": 1, "description": "the one number the threshold is applied to (wall: station agreement; door: arc score; window: pattern share; room: perimeter ink share); higher is better"},
+        "evidence": {"type": "object", "additionalProperties": true, "description": "the measured quantities behind the verdict, named per class in the verify module header"},
+        "globalid": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

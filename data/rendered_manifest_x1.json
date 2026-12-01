@@ -1,0 +1,34 @@
+{
+ "_comment": "Building manifest of the independent rendered set X1 (drawn by code/l5/scripts/render_independent.py with the IFC library's SVG serializer). Storeys chosen by the benchmark's storey rule (at least 1 door, 1 window and 2 spaces by IFC containment; at most 4 per building, evenly spaced over the qualifying storeys) restricted to whole floors that fit an A3 sheet at 1:100 or 1:200; departures are listed per storey. Source files are read under external/holdout_candidates/ and identified by SHA-1; see data/independent_sources.json and.",
+ "buildings": [
+  {"id": "hitos_tromso", "ifc_path": "external/holdout_candidates/ifcbench_hitos/arc.ifc",
+   "ifc_sha1": "be3d2d5a54186d656eece658d25fb9765ed202a9",
+   "licence": "not stated (building owner Statsbygg; file hosted in a GPL v3 test-file repository)",
+   "source": "HITOS, Statsbygg, University of Tromso campus building (opensourceBIM TestFiles, HITOS_070308.ifc; copy in the ifc-bench dataset, projects/hitos/arc.ifc)",
+   "storeys": [
+    {"globalid": "1pH9PvcGjCNf$OKtYKZHNP", "name": "u.etg", "walls": 219, "doors": 72, "windows": 40, "spaces": 67,
+     "departure": "219 walls, above the 150-wall cap; taken because 210 King gave no usable storey and the set needs a third whole floor from a new authoring population"},
+    {"globalid": "1TxNRszpr8sAnyCuHZR0M8", "name": "3.etg", "walls": 111, "doors": 27, "windows": 38, "spaces": 27}
+   ]},
+  {"id": "fojab_landsarkivet", "ifc_path": "external/holdout_candidates/duraark_fojab_landsarkivet/FOJAB_Landsarkivet.ifc",
+   "ifc_sha1": "94f2a8ffbc55ab65ae35fe76f3b12f8beaee25d2",
+   "licence": "not stated (DURAARK data repository: 'License varies'; no licence text found for this item)",
+   "source": "FOJAB arkitekter, Landsarkivet (Swedish regional archive), DURAARK data repository, FOJAB_Landsarkivet_IFC.zip",
+   "storeys": [
+    {"globalid": "0fk1fAJKDEXwia7$bBCKTN", "name": "Plan 10_D", "walls": 109, "doors": 33, "windows": 19, "spaces": 42},
+    {"globalid": "0fk1fAJKDEXwia7$bBCLcb", "name": "Plan 12_D", "walls": 87, "doors": 37, "windows": 30, "spaces": 49},
+    {"globalid": "0fk1fAJKDEXwia7$bBCLg2", "name": "Plan 13_D", "walls": 88, "doors": 37, "windows": 30, "spaces": 53},
+    {"globalid": "0fk1fAJKDEXwia7$bBCLny", "name": "Plan 15_D", "walls": 81, "doors": 27, "windows": 17, "spaces": 40}
+   ]},
+  {"id": "kit_niedriha", "ifc_path": "external/holdout_candidates/bimserver_ac90r1-niedriha-v2-2x3/AC90R1-niedriha-V2-2x3.ifc",
+   "ifc_sha1": "53c15fc79ccf10e7fb0ea73a09734d9cef0bc867",
+   "licence": "not stated per file (hosting repository GPL v3; KIT 'complete buildings' series)",
+   "source": "KIT Karlsruhe, NiedriHa (ArchiCAD 9, IFC2x3), opensourceBIM TestFiles, AC90R1-niedriha-V2-2x3.ifc",
+   "storeys": [
+    {"globalid": "1EyZLXfTTE1eqyvcI0MW3M", "name": "Erdgeschoss", "walls": 16, "doors": 9, "windows": 8, "spaces": 8,
+     "departure": "16 walls, below the 40-wall floor; the planned fallback building, a small house"},
+    {"globalid": "1ptiKOKfP5qgbZJGJ3GO_q", "name": "Obergeschoss", "walls": 16, "doors": 4, "windows": 8, "spaces": 6,
+     "departure": "16 walls, below the 40-wall floor; the planned fallback building, a small house"}
+   ]}
+ ]
+}

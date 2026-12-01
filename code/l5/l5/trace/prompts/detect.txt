@@ -1,0 +1,9 @@
+This image is an architectural floor plan. It is {W} x {H} pixels; pixel coordinates have their origin at the top-left corner, x to the right and y downwards. The plan may be a scanned real-estate drawing or a CAD sheet, and its drawing scale is not known.
+
+Find three things.
+1. The pixel box of the drawn building footprint: all walls, columns, doors and windows of the plan, including balconies and terraces. Exclude any title block, legend, logo, north arrow, scale bar, dimension strings, grid lines, free text outside the plan, and the sheet border.
+2. Every room label visible inside the plan: the room name text exactly as printed (an abbreviation such as MH, OH, K, KH, WC, S, ET, VH, KHH, PARVEKE, TERASSI, or a full word, without a room number or an area), and the pixel point at the centre of the name text.
+3. The drawing scale in pixels per metre of this image. Use the most reliable evidence on the plan, in this order of preference: a scale bar; a dimension string whose printed value and drawn length you can both read (values without a unit are usually millimetres); otherwise interior doors, whose clear opening between the two jambs, or the radius of the swing arc, is about 0.8 to 0.9 m. With doors, measure several interior doors in pixels, take a typical value and divide by 0.85. Give the basis as one word: "scalebar", "dimension", "doors", or "none" if no evidence is usable (then px_per_m is null).
+
+Reply with one JSON object and nothing else:
+{"building_box": [x0, y0, x1, y1], "rooms": [{"name": "...", "anchor": [x, y]}], "px_per_m": 50.0, "scale_basis": "doors", "scale_note": "one short sentence on what was measured"}

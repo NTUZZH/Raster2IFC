@@ -1,0 +1,783 @@
+{
+ "_comment": "Source, licence terms as recorded and release category of the 15 models of the larger independent set (data/manifest_x2_independent_d220.tsv, 68 sheets of 34 storeys). The sheets were drawn by the second program of the first independent set, the SVG plan serializer of IfcOpenShell 0.8.5, through code/l5/scripts/render_independent.py with data/rendered_manifest_x2.json. The source models are public IFC models that no list of used buildings names. The group 'other source' holds the three models that pass the selection rule of code/l5/scripts/select_independent_x2.py with the course exclusion. The group 'course' holds 12 student designs of the 2025 course of the TUM GNI BIM Dataset, the course that also supplied the development building and the training buildings of the retrained parsers and of the learned wall checker. The regeneration draws 80 sheets of 40 storeys of 18 models from data/rendered_manifest_x2.json. The data-quality rule (data_quality_rule, code/l5/scripts/x2_quality_flags.py, data/independent_x2_quality_flags.json) then removes the six storeys listed in removed_storeys, and with them the three models listed in removed_buildings. The release holds the identifiers, the SHA-1 of each source file and of each sheet (data/rendered_independent_x2/IDENTIFIERS_ONLY.tsv) and the regeneration scripts. The sheets and the ground truth are not released.",
+ "release_categories": {
+  "Identifiers and script only": "storey identifiers, checksums and the regeneration script; sheets and ground truth not released"
+ },
+ "decision": "author decision",
+ "buildings": [
+  {
+   "id": "x2_bimserver_4351",
+   "name": "'4351', unidentified Revit 2011 architecture model (BIMserver test files)",
+   "group": "other source",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "'4351', unidentified Revit 2011 architecture model, BIMserver test files; copy in the ifc-bench dataset (projects/4351/arc.ifc)",
+   "licence": "not stated per file (opensourceBIM BIMserver test files, GPL v3 repository file)",
+   "origin": "software test file",
+   "building_type": "residential",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 1,
+   "test_sheets": 2,
+   "url": "https://huggingface.co/datasets/sylvainHellin/ifc-bench/tree/main/projects/4351",
+   "ifc_file": "arc.ifc",
+   "ifc_schema": "IFC2X3",
+   "ifc_sha1": "0bcc8965b265547432c811965fe4827b67957805",
+   "file_size_mb": 7.29,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "01 First Floor",
+     "globalid": "0L$DY82en23vPAzQO9eOhb",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_schultz_residence",
+   "name": "Schultz Residence (OpeningDesign)",
+   "group": "other source",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "OpeningDesign, Schultz Residence (GitHub)",
+   "licence": "MIT (LICENSE file of the repository; no separate terms for the model file)",
+   "origin": "practice",
+   "building_type": "single-family house",
+   "building_type_basis": "stated by the source",
+   "storeys_used": 1,
+   "test_sheets": 2,
+   "url": "https://github.com/OpeningDesign/Schultz_Residence",
+   "ifc_file": "Schultz_Residence.ifc",
+   "ifc_schema": "IFC2X3",
+   "ifc_sha1": "ad2e27b89000095901f9efaae1f44483045dad94",
+   "file_size_mb": 22.47,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 8,
+     "name": "3rd Floor",
+     "globalid": "15vaR4ABfDARweT2F3uMd3",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_samuel_macalister",
+   "name": "Samuel Macalister sample house (Autodesk Revit basic sample project)",
+   "group": "other source",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "Samuel Macalister sample house (Autodesk Revit basic sample project), opensourceBIM TestFiles; copy in the ifc-bench dataset",
+   "licence": "not stated per file (Autodesk Revit sample project; GPL v3 repository file)",
+   "origin": "vendor or publisher sample",
+   "building_type": "single-family house",
+   "building_type_basis": "stated by the source",
+   "storeys_used": 1,
+   "test_sheets": 2,
+   "url": "https://github.com/opensourceBIM/TestFiles ; https://huggingface.co/datasets/sylvainHellin/ifc-bench/tree/main/projects/samuel_macalister_sample_house",
+   "ifc_file": "arc.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "b22784d3f10ad8656bbca70e5abbb5d701252d4b",
+   "file_size_mb": 25.4,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 4,
+     "name": "Level 2",
+     "globalid": "2jq$iCFr9Av90LExX7WQ3V",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 37.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_162",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_162 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 4,
+   "test_sheets": 8,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_162.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "01cb089d279b79117b2e4fd1bc8120d62725f2ae",
+   "file_size_mb": 7.55,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "Level 0",
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "storey_index": 1,
+     "name": "Level 1",
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "storey_index": 2,
+     "name": "Level 2",
+     "globalid": "0GYJpLKvr2euOWV9ZApAk3",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "storey_index": 3,
+     "name": "Level 3",
+     "globalid": "0GYJpLKvr2euOWV9ZAp9UT",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_10",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_10 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 2,
+   "test_sheets": 4,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_10.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "0a2cb75355241b832a5d43b997c4a6f60079c8ca",
+   "file_size_mb": 6.2,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "L1",
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 1,
+     "name": "L2",
+     "globalid": "1ZGO8hrFCHqw0v0026FpFv",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_16",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_16 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 4,
+   "test_sheets": 8,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_16.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "0b84fec960c4a40199e69e09aeab30fcad79e676",
+   "file_size_mb": 15.94,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "Level 0",
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 1,
+     "name": "Level 1",
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 2,
+     "name": "Level 2",
+     "globalid": "1sBzYR_N14pRm_B3VVigCd",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 3,
+     "name": "Level 3",
+     "globalid": "1sBzYR_N14pRm_B3VVig8R",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_175",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_175 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 4,
+   "test_sheets": 8,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_175.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "14ff1a42788f88b5f1913aa2130e073c4c802bab",
+   "file_size_mb": 18.91,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "Ground Floor",
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 0.032
+    },
+    {
+     "storey_index": 3,
+     "name": "1st Floor",
+     "globalid": "35jf78R8P2fRs_R7prRFge",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 0.037
+    },
+    {
+     "storey_index": 9,
+     "name": "3rd Floor",
+     "globalid": "2CaH3hXw54vPhaAfWlQMfO",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "storey_index": 12,
+     "name": "4th Floor",
+     "globalid": "2LvkHTaJj8$vBpQYnuHqcK",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_45",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_45 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 4,
+   "test_sheets": 8,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_45.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "1578b30eab7e06d93c3d5142d890414ea07ffabe",
+   "file_size_mb": 9.48,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "Groundfloor",
+     "globalid": "13LV5dTeP3CAox54x56C1Z",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 1,
+     "name": "Floor 1",
+     "globalid": "0kWfSd9l1F5hqE2TIsDduT",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 2,
+     "name": "Floor 2",
+     "globalid": "2Pj_HXSMj71wmyi8bqBebK",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 3,
+     "name": "Floor 3",
+     "globalid": "2Pj_HXSMj71wmyi8bqBegR",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_128",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_128 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 3,
+   "test_sheets": 6,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_128.ifc",
+   "ifc_schema": "IFC2X3",
+   "ifc_sha1": "16d23a0b169c340c2ce2d46a605ed1e05298a1c5",
+   "file_size_mb": 6.9,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "Level 1",
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 1,
+     "name": "Level 2",
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 4,
+     "name": "Level 5",
+     "globalid": "0kzU2tc9r3pBfgS7RUxuo4",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_85",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_85 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 3,
+   "test_sheets": 6,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_85.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "1782ec1d7025af836751c8152af3a6b584631a1f",
+   "file_size_mb": 10.58,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "Ground Floor",
+     "globalid": "13LV5dTeP3CAox54x56C1Z",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "storey_index": 1,
+     "name": "First Floor",
+     "globalid": "0kWfSd9l1F5hqE2TIsDduT",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "storey_index": 2,
+     "name": "Second Floor",
+     "globalid": "2QmM6SYF9Fjwu3dETmWVOC",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_147",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_147 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 1,
+   "test_sheets": 2,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_147.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "1ef2da74cfb902c3a247e8e9119de14c6f52013c",
+   "file_size_mb": 11.95,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 4,
+     "name": "4",
+     "globalid": "3ho$hGBOHEswI7Fa5rW7w2",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ],
+   "removed_storeys": [
+    {
+     "storey": "x2_gni2025_model_147/storey_0",
+     "building": "x2_gni2025_model_147",
+     "group": "course",
+     "storey_name": "0",
+     "sheets": 2,
+     "reason": [
+      "windows: 4 of 26 drawn not in the ground truth"
+     ]
+    },
+    {
+     "storey": "x2_gni2025_model_147/storey_1",
+     "building": "x2_gni2025_model_147",
+     "group": "course",
+     "storey_name": "1",
+     "sheets": 2,
+     "reason": [
+      "windows: 4 of 27 drawn not in the ground truth"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_52",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_52 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 1,
+   "test_sheets": 2,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_52.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "275284e52e21923fcb12484bfaebc83c740ce819",
+   "file_size_mb": 4.45,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "L0",
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ],
+   "removed_storeys": [
+    {
+     "storey": "x2_gni2025_model_52/storey_3",
+     "building": "x2_gni2025_model_52",
+     "group": "course",
+     "storey_name": "1",
+     "sheets": 2,
+     "reason": [
+      "46 walls of other storeys (L0) cross the section plane, against 31 ground-truth walls"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_140",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_140 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "not stated",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 1,
+   "test_sheets": 2,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_140.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "364d654369da1a66724645ad540cfa4f1c9d2cdb",
+   "file_size_mb": 7.65,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "L1",
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_46",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_46 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 3,
+   "test_sheets": 6,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_46.ifc",
+   "ifc_schema": "IFC4",
+   "ifc_sha1": "3779407c3266081ae3b56e5f7fe8434188f3fdbf",
+   "file_size_mb": 13.78,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "L1",
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 1,
+     "name": "L2",
+     "globalid": "1ZGO8hrFCHqw0v0026FpFv",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "storey_index": 3,
+     "name": "L4",
+     "globalid": "0UnSbxI8X25x$DkH0iqo4F",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_123",
+   "name": "TUM GNI BIM Dataset, 2025_BIMfundamentals, model_123 (student design)",
+   "group": "course",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent_x2",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "origin": "coursework",
+   "building_type": "office",
+   "building_type_basis": "space-name rule (section 2b)",
+   "storeys_used": 1,
+   "test_sheets": 2,
+   "citation": "Wang Z., Fuchs S., Wu J., Esser S., Wrabel T., Borrmann A. (2026) GNI BIM Dataset, Zenodo, https://doi.org/10.5281/zenodo.19722011",
+   "url": "https://zenodo.org/records/19722012 ; https://github.com/ZijianWang-ZW/GNI-BIM-Dataset",
+   "rights_holder": "the student authors (released with their consent by TUM GNI)",
+   "ifc_file": "model_123.ifc",
+   "ifc_schema": "IFC2X3",
+   "ifc_sha1": "389d40542e7d2d879d8c6b69411868349f9fc325",
+   "file_size_mb": 7.01,
+   "file_check": "SHA-1 against the building manifest before drawing",
+   "selection": "taken",
+   "storeys": [
+    {
+     "storey_index": 0,
+     "name": "Ground Floor",
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  }
+ ],
+ "data_quality_rule": "Data-quality rule of the set (fixed before any reading): a storey is removed when (a) more than 10 % of the drawn elements of a scored class (walls, doors, windows, spaces) have no ground-truth counterpart, or (b) walls of other storey entities that cross the section plane inside the plan exceed 10 % of the storey's ground-truth walls (scripts/x2_quality_flags.py, data/independent_x2_quality_flags.json).",
+ "removed_storeys": [
+  {
+   "storey": "x2_gni2025_model_139/storey_1",
+   "building": "x2_gni2025_model_139",
+   "group": "course",
+   "storey_name": "Level 1",
+   "sheets": 2,
+   "reason": [
+    "windows: 60 of 63 drawn not in the ground truth",
+    "spaces: 1 of 9 drawn not in the ground truth"
+   ]
+  },
+  {
+   "storey": "x2_gni2025_model_147/storey_0",
+   "building": "x2_gni2025_model_147",
+   "group": "course",
+   "storey_name": "0",
+   "sheets": 2,
+   "reason": [
+    "windows: 4 of 26 drawn not in the ground truth"
+   ]
+  },
+  {
+   "storey": "x2_gni2025_model_147/storey_1",
+   "building": "x2_gni2025_model_147",
+   "group": "course",
+   "storey_name": "1",
+   "sheets": 2,
+   "reason": [
+    "windows: 4 of 27 drawn not in the ground truth"
+   ]
+  },
+  {
+   "storey": "x2_gni2025_model_3/storey_0",
+   "building": "x2_gni2025_model_3",
+   "group": "course",
+   "storey_name": "level 1",
+   "sheets": 2,
+   "reason": [
+    "windows: 20 of 22 drawn not in the ground truth"
+   ]
+  },
+  {
+   "storey": "x2_gni2025_model_52/storey_3",
+   "building": "x2_gni2025_model_52",
+   "group": "course",
+   "storey_name": "1",
+   "sheets": 2,
+   "reason": [
+    "46 walls of other storeys (L0) cross the section plane, against 31 ground-truth walls"
+   ]
+  },
+  {
+   "storey": "x2_nbs_lakeside/storey_3",
+   "building": "x2_nbs_lakeside",
+   "group": "other source",
+   "storey_name": "GROUND FLOOR",
+   "sheets": 2,
+   "reason": [
+    "52 walls of other storeys (DECK BEAMS) cross the section plane, against 81 ground-truth walls"
+   ]
+  }
+ ],
+ "removed_buildings": [
+  "x2_gni2025_model_139",
+  "x2_gni2025_model_3",
+  "x2_nbs_lakeside"
+ ]
+}

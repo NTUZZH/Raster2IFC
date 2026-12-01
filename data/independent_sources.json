@@ -1,0 +1,145 @@
+{
+ "_comment": "Source, licence terms as recorded and release category of the three models of the independent set (data/manifest_x1_independent.tsv). The sheets were drawn by a second program, the SVG plan serializer of IfcOpenShell 0.8.5, through code/l5/scripts/render_independent.py with data/rendered_manifest_x1.json, from public IFC models never used in the benchmark, the development set or the holdout group. No source states terms that permit redistributing derived drawings, so the release holds the identifiers, the SHA-1 of each source file and the regeneration script; a regeneration with IfcOpenShell 0.8.5 gives byte-identical sheets.",
+ "release_categories": {
+  "Identifiers and script only": "storey identifiers, checksums and the regeneration script; sheets and ground truth not released"
+ },
+ "buildings": [
+  {
+   "id": "hitos_tromso",
+   "name": "HITOS, University of Tromso campus building (Statsbygg)",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "opensourceBIM TestFiles (HITOS_070308.ifc), copy in the ifc-bench dataset (projects/hitos/arc.ifc)",
+   "licence": "not stated (the hosting repository carries a GPL v3 file; the building belongs to Statsbygg; the original buildingSMART Norway terms are not available)",
+   "storeys_used": 2,
+   "test_sheets": 4,
+   "licence_as_recorded_in_manifest": "not stated",
+   "citation": "Statsbygg, HITOS (Tromso university college) architectural model, IFC2x3, file HITOS_070308.ifc, https://github.com/opensourceBIM/TestFiles/tree/master/TestData/data",
+   "url": "https://github.com/opensourceBIM/TestFiles/tree/master/TestData/data ; https://huggingface.co/datasets/sylvainHellin/ifc-bench/tree/main/projects/hitos",
+   "rights_holder": "Statsbygg (Norwegian Directorate of Public Construction and Property)",
+   "authoring": "ArchiCAD 11 (Arkitektstudio AS)",
+   "ifc_file": "arc.ifc",
+   "ifc_schema": "IFC2X3",
+   "ifc_sha1": "be3d2d5a54186d656eece658d25fb9765ed202a9",
+   "file_size_mb": 64.1,
+   "file_check": "none published",
+   "storeys": [
+    {
+     "storey_index": 2,
+     "name": "u.etg",
+     "globalid": "1pH9PvcGjCNf$OKtYKZHNP",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.358
+    },
+    {
+     "storey_index": 5,
+     "name": "3.etg",
+     "globalid": "1TxNRszpr8sAnyCuHZR0M8",
+     "tier": "tier1",
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "fojab_landsarkivet",
+   "name": "Landsarkivet (Swedish regional archive), house D, FOJAB arkitekter",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "DURAARK data repository, BuildingData/03_IFC_E57/FOJAB_Landsarkivet_IFC.zip",
+   "licence": "not stated (repository: 'License varies'; no licence text found for this item)",
+   "storeys_used": 4,
+   "test_sheets": 8,
+   "licence_as_recorded_in_manifest": "not stated",
+   "citation": "FOJAB arkitekter, Landsarkivet, IFC2x3 model (Naviate export, Revit 2015), DURAARK data repository, https://tib.eu/data/duraark/BuildingData/03_IFC_E57/FOJAB_Landsarkivet_IFC.zip",
+   "url": "https://tib.eu/data/duraark/BuildingData/03_IFC_E57/FOJAB_Landsarkivet_IFC.zip",
+   "rights_holder": "FOJAB arkitekter (not confirmed)",
+   "authoring": "Autodesk Revit Architecture 2015, Naviate IFC exporter",
+   "ifc_file": "FOJAB_Landsarkivet.ifc",
+   "ifc_schema": "IFC2X3",
+   "ifc_sha1": "94f2a8ffbc55ab65ae35fe76f3b12f8beaee25d2",
+   "file_size_mb": 177.5,
+   "file_check": "none published",
+   "note": "Storeys 'Plan NN_D' are the floors of house D; at the section plane its walls lie at least 5.6 m from the walls of every other house (own cut), so each is a whole floor of a free-standing volume. Georeferenced coordinates; the plan is drawn with its walls along the sheet (view rotation about 67 degrees), on which the serializer prints no space names (tier0).",
+   "storeys": [
+    {
+     "storey_index": 8,
+     "name": "Plan 10_D",
+     "globalid": "0fk1fAJKDEXwia7$bBCKTN",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 67.23
+    },
+    {
+     "storey_index": 23,
+     "name": "Plan 12_D",
+     "globalid": "0fk1fAJKDEXwia7$bBCLcb",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 66.952
+    },
+    {
+     "storey_index": 32,
+     "name": "Plan 13_D",
+     "globalid": "0fk1fAJKDEXwia7$bBCLg2",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 66.953
+    },
+    {
+     "storey_index": 41,
+     "name": "Plan 15_D",
+     "globalid": "0fk1fAJKDEXwia7$bBCLny",
+     "tier": "tier0",
+     "scale": 100,
+     "view_rotation_deg": 67.099
+    }
+   ]
+  },
+  {
+   "id": "kit_niedriha",
+   "name": "NiedriHa house, KIT 'complete buildings' series",
+   "use": "independent",
+   "release": "Identifiers and script only",
+   "sheet_folder": "data/rendered_independent",
+   "drawing_program": "IfcOpenShell 0.8.5 SVG serializer through code/l5/scripts/render_independent.py",
+   "source": "opensourceBIM TestFiles, AC90R1-niedriha-V2-2x3.ifc",
+   "licence": "not stated per file (hosting repository GPL v3; the KIT unrestricted-use statement covers FZK-Haus, not confirmed for this file)",
+   "storeys_used": 2,
+   "test_sheets": 4,
+   "licence_as_recorded_in_manifest": "not stated",
+   "citation": "Karlsruhe Institute of Technology (IAI), NiedriHa, ArchiCAD 9 IFC2x3 export, https://github.com/opensourceBIM/TestFiles/blob/master/TestData/data/AC90R1-niedriha-V2-2x3.ifc",
+   "url": "https://github.com/opensourceBIM/TestFiles/blob/master/TestData/data/AC90R1-niedriha-V2-2x3.ifc",
+   "rights_holder": "Karlsruhe Institute of Technology",
+   "authoring": "ArchiCAD 9 (same KIT series as FZK-Haus in the benchmark and Haus G-H in the holdout group)",
+   "ifc_file": "AC90R1-niedriha-V2-2x3.ifc",
+   "ifc_schema": "IFC2X3",
+   "ifc_sha1": "53c15fc79ccf10e7fb0ea73a09734d9cef0bc867",
+   "file_size_mb": 2.44,
+   "file_check": "none published",
+   "storeys": [
+    {
+     "storey_index": 1,
+     "name": "Erdgeschoss",
+     "globalid": "1EyZLXfTTE1eqyvcI0MW3M",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": -0.001
+    },
+    {
+     "storey_index": 2,
+     "name": "Obergeschoss",
+     "globalid": "1ptiKOKfP5qgbZJGJ3GO_q",
+     "tier": "tier1",
+     "scale": 100,
+     "view_rotation_deg": 0.017
+    }
+   ]
+  }
+ ]
+}

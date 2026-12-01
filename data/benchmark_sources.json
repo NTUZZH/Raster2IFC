@@ -1,0 +1,245 @@
+{
+ "_comment": "Source, licence terms as recorded and release category of every source model of the rendered benchmark. use is test (evaluation sets), development (parameter setting) or removed (rendered, then excluded). storeys_used and test_sheets count the evaluation sets; probe_storeys and probe_sheets count the probe group. candidates_without_sheets lists models considered that produced no sheet. licence_as_recorded_in_manifest is the text recorded when the model was selected. The source IFC files are not redistributed; each is identified by its source, file name and SHA-1 (data/rendered/index.jsonl).",
+ "release_categories": {
+  "Sheets with attribution": "sheets and ground truth released, with per-model attribution",
+  "Sheets under CC BY-SA 3.0": "sheets and ground truth released under CC BY-SA 3.0 (share-alike)",
+  "Identifiers and script only": "storey identifiers, checksums and the regeneration script; sheets and ground truth not released",
+  "Not yet assigned": "building without an assigned category (not released)"
+ },
+ "buildings": [
+  {
+   "id": "auckland_convenience_store",
+   "name": "Convenience store (Renga)",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "Research use confirmed by the repository maintainers",
+   "release": "Sheets with attribution",
+   "storeys_used": 1,
+   "test_sheets": 12,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_digitalhub",
+   "name": "DigitalHub",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "Research use confirmed by the repository maintainers",
+   "release": "Sheets with attribution",
+   "storeys_used": 2,
+   "test_sheets": 12,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_fzk_haus",
+   "name": "FZK-Haus",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "cc-by-3.0 (archived model page); KIT: unrestricted use, source credited",
+   "release": "Sheets with attribution",
+   "storeys_used": 1,
+   "test_sheets": 18,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_holter_tower",
+   "name": "Holter Tower",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "cc-by-3.0 (archived model page)",
+   "release": "Sheets with attribution",
+   "storeys_used": 1,
+   "test_sheets": 6,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_institute_var2",
+   "name": "Institute (variant 2)",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "cc-by-3.0 (archived model page); KIT statement presumed, not confirmed",
+   "release": "Sheets with attribution",
+   "storeys_used": 4,
+   "test_sheets": 48,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_office_cv2",
+   "name": "Office model CV2",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "Research use confirmed by the repository maintainers",
+   "release": "Sheets with attribution",
+   "storeys_used": 4,
+   "test_sheets": 48,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_rac_advanced_sample",
+   "name": "Revit advanced sample project",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "Research use confirmed by the repository maintainers",
+   "release": "Sheets with attribution",
+   "storeys_used": 1,
+   "test_sheets": 6,
+   "probe_storeys": 2,
+   "probe_sheets": 12,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_smiley_west",
+   "name": "Smiley West",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "cc-by-3.0 (archived model page)",
+   "release": "Sheets with attribution",
+   "storeys_used": 4,
+   "test_sheets": 48,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_trapelo",
+   "name": "Trapelo",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "cc-by-sa-3.0 (archived model page)",
+   "release": "Sheets with attribution",
+   "storeys_used": 3,
+   "test_sheets": 18,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "auckland_ufcspa",
+   "name": "UFCSPA",
+   "use": "test",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "cc-by-3.0 (archived model page)",
+   "release": "Sheets with attribution",
+   "storeys_used": 1,
+   "test_sheets": 12,
+   "licence_as_recorded_in_manifest": "unknown"
+  },
+  {
+   "id": "bs_clinic",
+   "name": "Medical-dental clinic",
+   "use": "test",
+   "source": "buildingSMART community samples",
+   "licence": "CC BY 4.0 (repository LICENSE)",
+   "release": "Sheets with attribution",
+   "storeys_used": 2,
+   "test_sheets": 12,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (LICENSE of buildingsmart-community/Community-Sample-Test-Files: \"This work is licensed under the Creative Commons Attribution 4.0 International License\")"
+  },
+  {
+   "id": "bs_esplanades",
+   "name": "Esplanades",
+   "use": "test",
+   "source": "buildingSMART community samples",
+   "licence": "CC BY 4.0 (repository LICENSE)",
+   "release": "Sheets with attribution",
+   "storeys_used": 3,
+   "test_sheets": 18,
+   "probe_storeys": 1,
+   "probe_sheets": 6,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (LICENSE of buildingsmart-community/Community-Sample-Test-Files: \"This work is licensed under the Creative Commons Attribution 4.0 International License\")"
+  },
+  {
+   "id": "bs_gymzaal_amersfoort",
+   "name": "Gymzaal Amersfoort",
+   "use": "test",
+   "source": "buildingSMART community samples",
+   "licence": "CC BY 4.0 (repository LICENSE)",
+   "release": "Sheets with attribution",
+   "storeys_used": 1,
+   "test_sheets": 12,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (LICENSE of buildingsmart-community/Community-Sample-Test-Files: \"This work is licensed under the Creative Commons Attribution 4.0 International License\")"
+  },
+  {
+   "id": "bs_molio",
+   "name": "Molio",
+   "use": "test",
+   "source": "buildingSMART community samples",
+   "licence": "CC BY 4.0 (repository LICENSE)",
+   "release": "Sheets with attribution",
+   "storeys_used": 4,
+   "test_sheets": 48,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (LICENSE of buildingsmart-community/Community-Sample-Test-Files: \"This work is licensed under the Creative Commons Attribution 4.0 International License\")"
+  },
+  {
+   "id": "gni_project_1",
+   "name": "GNI project 1",
+   "use": "test",
+   "source": "TUM GNI BIM Dataset",
+   "licence": "CC BY 4.0 (dataset LICENSE and README)",
+   "release": "Sheets with attribution",
+   "storeys_used": 2,
+   "test_sheets": 36,
+   "probe_storeys": 2,
+   "probe_sheets": 36,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (gni/LICENSE and README)"
+  },
+  {
+   "id": "gni_project_4",
+   "name": "GNI project 4",
+   "use": "test",
+   "source": "TUM GNI BIM Dataset",
+   "licence": "CC BY 4.0 (dataset LICENSE and README)",
+   "release": "Sheets with attribution",
+   "storeys_used": 3,
+   "test_sheets": 54,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (gni/LICENSE and README)"
+  },
+  {
+   "id": "schependomlaan",
+   "name": "Schependomlaan",
+   "use": "test",
+   "source": "Schependomlaan data set (TU Eindhoven)",
+   "licence": "CC BY 4.0 (LICENSE.MD); owners permitted scientific and academic use",
+   "release": "Sheets with attribution",
+   "storeys_used": 3,
+   "test_sheets": 54,
+   "probe_storeys": 1,
+   "probe_sheets": 18,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (LICENSE.MD: \"(C) original owners. This work is licensed under the Creative Commons Attribution 4.0 International License.\"); README-old.md: all data owners gave permission for scientific and academic purposes"
+  },
+  {
+   "id": "bs_duplex",
+   "name": "Duplex Apartment",
+   "use": "development",
+   "source": "buildingSMART community samples",
+   "licence": "CC BY 4.0 (repository LICENSE)",
+   "release": "Sheets with attribution",
+   "storeys_used": 2,
+   "test_sheets": 0,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (LICENSE of buildingsmart-community/Community-Sample-Test-Files: \"This work is licensed under the Creative Commons Attribution 4.0 International License\")"
+  },
+  {
+   "id": "gni_student_building",
+   "name": "GNI student building",
+   "use": "development",
+   "source": "TUM GNI BIM Dataset",
+   "licence": "CC BY 4.0 (dataset LICENSE and README); models provided as is",
+   "release": "Sheets with attribution",
+   "storeys_used": 2,
+   "test_sheets": 0,
+   "licence_as_recorded_in_manifest": "CC BY 4.0 (gni/LICENSE and README: \"All models are released with the authors' consent under the Creative Commons Attribution 4.0 International License (CC BY 4.0).\"). Models provided as is."
+  },
+  {
+   "id": "auckland_svaleveien8",
+   "name": "Svaleveien 8",
+   "use": "removed",
+   "source": "Auckland Open IFC Model Repository",
+   "licence": "cc-by-3.0 (archived model page); original owner not stated",
+   "release": "Sheets with attribution",
+   "storeys_used": null,
+   "test_sheets": null,
+   "licence_as_recorded_in_manifest": "unknown"
+  }
+ ],
+ "candidates_without_sheets": [
+  "auckland_architecture_225",
+  "auckland_gen_doe_gse",
+  "auckland_otc_conference_center",
+  "gni_project_2"
+ ]
+}

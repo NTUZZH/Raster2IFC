@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+# filled from the release archive (see README.md)
+/data/rendered/*/
+/data/rendered_holdout/*/
+/results/
+/runs/
