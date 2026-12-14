@@ -1,0 +1,17 @@
+plan_id	image	tier	scale	gt_dir
+fojab_landsarkivet_s23_tier0_100_clean	data/rendered_independent/fojab_landsarkivet/storey_23/tier0/100/clean/sheet.png	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_23/tier0/100/clean/gt
+fojab_landsarkivet_s32_tier0_100_clean	data/rendered_independent/fojab_landsarkivet/storey_32/tier0/100/clean/sheet.png	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_32/tier0/100/clean/gt
+fojab_landsarkivet_s41_tier0_100_clean	data/rendered_independent/fojab_landsarkivet/storey_41/tier0/100/clean/sheet.png	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_41/tier0/100/clean/gt
+fojab_landsarkivet_s8_tier0_100_clean	data/rendered_independent/fojab_landsarkivet/storey_8/tier0/100/clean/sheet.png	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_8/tier0/100/clean/gt
+hitos_tromso_s2_tier1_200_clean	data/rendered_independent/hitos_tromso/storey_2/tier1/200/clean/sheet.png	tier1	200	data/rendered_independent/hitos_tromso/storey_2/tier1/200/clean/gt
+hitos_tromso_s5_tier1_200_clean	data/rendered_independent/hitos_tromso/storey_5/tier1/200/clean/sheet.png	tier1	200	data/rendered_independent/hitos_tromso/storey_5/tier1/200/clean/gt
+kit_niedriha_s1_tier1_100_clean	data/rendered_independent/kit_niedriha/storey_1/tier1/100/clean/sheet.png	tier1	100	data/rendered_independent/kit_niedriha/storey_1/tier1/100/clean/gt
+kit_niedriha_s2_tier1_100_clean	data/rendered_independent/kit_niedriha/storey_2/tier1/100/clean/sheet.png	tier1	100	data/rendered_independent/kit_niedriha/storey_2/tier1/100/clean/gt
+fojab_landsarkivet_s23_tier0_100_printscan	data/rendered_independent/fojab_landsarkivet/storey_23/tier0/100/printscan/sheet.jpg	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_23/tier0/100/printscan/gt
+fojab_landsarkivet_s32_tier0_100_printscan	data/rendered_independent/fojab_landsarkivet/storey_32/tier0/100/printscan/sheet.jpg	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_32/tier0/100/printscan/gt
+fojab_landsarkivet_s41_tier0_100_printscan	data/rendered_independent/fojab_landsarkivet/storey_41/tier0/100/printscan/sheet.jpg	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_41/tier0/100/printscan/gt
+fojab_landsarkivet_s8_tier0_100_printscan	data/rendered_independent/fojab_landsarkivet/storey_8/tier0/100/printscan/sheet.jpg	tier0	100	data/rendered_independent/fojab_landsarkivet/storey_8/tier0/100/printscan/gt
+hitos_tromso_s2_tier1_200_printscan	data/rendered_independent/hitos_tromso/storey_2/tier1/200/printscan/sheet.jpg	tier1	200	data/rendered_independent/hitos_tromso/storey_2/tier1/200/printscan/gt
+hitos_tromso_s5_tier1_200_printscan	data/rendered_independent/hitos_tromso/storey_5/tier1/200/printscan/sheet.jpg	tier1	200	data/rendered_independent/hitos_tromso/storey_5/tier1/200/printscan/gt
+kit_niedriha_s1_tier1_100_printscan	data/rendered_independent/kit_niedriha/storey_1/tier1/100/printscan/sheet.jpg	tier1	100	data/rendered_independent/kit_niedriha/storey_1/tier1/100/printscan/gt
+kit_niedriha_s2_tier1_100_printscan	data/rendered_independent/kit_niedriha/storey_2/tier1/100/printscan/sheet.jpg	tier1	100	data/rendered_independent/kit_niedriha/storey_2/tier1/100/printscan/gt

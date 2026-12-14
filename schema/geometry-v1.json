@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paperl5/schema/geometry-v1.json",
+  "title": "Structured floor-plan geometry, version 1",
+  "description": "The output representation of the pipeline. All coordinates are SHEET PIXELS of the original input image (x to the right, y downward, origin at the top-left corner), as floats. Thickness is in sheet pixels. The crop record states which window and resolution the model saw; the trace module converts the model's reply from the sent frame to the sheet frame before the state is saved, so no consumer ever needs the crop transform.",
+  "type": "object",
+  "required": [
+    "version",
+    "sheet",
+    "plans",
+    "contract"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "geometry-v1"
+    },
+    "sheet": {
+      "type": "object",
+      "required": [
+        "path",
+        "size_px"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "absolute path of the input raster"
+        },
+        "size_px": {
+          "$ref": "#/$defs/size"
+        },
+        "dpi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "sha1": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SHA-1 of the input file"
+        }
+      }
+    },
+    "plans": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "$ref": "#/$defs/plan"
+      }
+    },
+    "contract": {
+      "type": "object",
+      "required": [
+        "model",
+        "prompt_hashes",
+        "reasoning",
+        "canvas_version"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "model": {
+          "type": "string",
+          "description": "model id as billed, e.g. gpt-6.1-sol; 'none' for a state built from ground truth"
+        },
+        "prompt_hashes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "stage name to SHA-1 of the prompt template file"
+        },
+        "reasoning": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "stage name to reasoning effort"
+        },
+        "canvas_version": {
+          "type": "string",
+          "description": "CANVAS.md convention version used by the rasteriser, e.g. canvas-1024-v1"
+        },
+        "pipeline_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "'model' for a traced state, 'ground_truth' for a state built from map.json, 'stage0' for a converted Stage 0 state"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[width, height]"
+    },
+    "point": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "polygon": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      },
+      "minItems": 3
+    },
+    "box": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "[x0, y0, x1, y1]"
+    },
+    "plan": {
+      "type": "object",
+      "required": [
+        "plan_id",
+        "building_box_px",
+        "storey_name",
+        "scale",
+        "walls",
+        "columns",
+        "doors",
+        "windows",
+        "rooms",
+        "crop"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "plan_id": {
+          "type": "string",
+          "description": "unique within the sheet, e.g. 'p0'"
+        },
+        "building_box_px": {
+          "$ref": "#/$defs/box"
+        },
+        "storey_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "as printed on the sheet, or null"
+        },
+        "storey_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "0 = lowest plan on the sheet when several are drawn, else null"
+        },
+        "scale": {
+          "type": "object",
+          "required": [
+            "px_per_m",
+            "basis",
+            "confidence"
+          ],
+          "additionalProperties": true,
+          "properties": {
+            "px_per_m": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "exclusiveMinimum": 0
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "scalebar",
+                "dimension",
+                "doors",
+                "grid",
+                "none",
+                "ground_truth"
+              ]
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "medium",
+                "low",
+                "none"
+              ]
+            },
+            "note": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wall"
+          }
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opening"
+          }
+        },
+        "windows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opening"
+          }
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/room"
+          }
+        },
+        "crop": {
+          "type": "object",
+          "required": [
+            "x0",
+            "y0",
+            "x1",
+            "y1",
+            "scale",
+            "sent_size"
+          ],
+          "additionalProperties": true,
+          "description": "window of the sheet sent to the trace stage, in sheet pixels, and the factor sent_px = scale * sheet_px",
+          "properties": {
+            "x0": {
+              "type": "number"
+            },
+            "y0": {
+              "type": "number"
+            },
+            "x1": {
+              "type": "number"
+            },
+            "y1": {
+              "type": "number"
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "sent_size": {
+              "$ref": "#/$defs/size"
+            }
+          }
+        },
+        "refinement": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "free-form record of the render-back rounds (boxes proposed, accepted, effect)"
+        }
+      }
+    },
+    "wall": {
+      "type": "object",
+      "required": [
+        "id",
+        "a",
+        "b",
+        "thickness_px",
+        "kind",
+        "thickness_source"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "e.g. 'w12'; stable within the state"
+        },
+        "a": {
+          "$ref": "#/$defs/point"
+        },
+        "b": {
+          "$ref": "#/$defs/point"
+        },
+        "thickness_px": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "wall",
+            "curtain",
+            "railing"
+          ]
+        },
+        "thickness_source": {
+          "type": "string",
+          "enum": [
+            "model",
+            "measured",
+            "fallback",
+            "ground_truth"
+          ]
+        },
+        "thickness_model_px": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "the model's own estimate, kept when the guard replaced it"
+        },
+        "guard": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "description": "the thickness guard's record for this wall (stations, band width, ratio, path)"
+        },
+        "globalid": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "IFC GlobalId once built, or the source element's GlobalId for a ground-truth state"
+        },
+        "part": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "cut",
+            "below_cut",
+            null
+          ],
+          "description": "for ground-truth walls, the renderer's cut part (a below_cut wall is a parapet drawn as a thin outline); null for traced walls"
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "required": [
+        "id",
+        "polygon"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "polygon": {
+          "$ref": "#/$defs/polygon"
+        },
+        "globalid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "required": [
+        "id",
+        "a",
+        "b",
+        "host_wall"
+      ],
+      "additionalProperties": true,
+      "description": "jamb-to-jamb segment along the host wall's axis",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "a": {
+          "$ref": "#/$defs/point"
+        },
+        "b": {
+          "$ref": "#/$defs/point"
+        },
+        "host_wall": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "id of the hosting wall, assigned by the build step; null before hosting or when no wall is within reach"
+        },
+        "globalid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "outdoor",
+        "polygon"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "the printed label, or null for an unlabelled area"
+        },
+        "outdoor": {
+          "type": "boolean"
+        },
+        "polygon": {
+          "$ref": "#/$defs/polygon"
+        },
+        "globalid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

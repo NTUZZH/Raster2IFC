@@ -1,0 +1,9 @@
+{
+ "default": {"prompts": {"detect": "detect", "trace": "trace", "focus": "focus", "fix": "fix"},
+             "wall_format": "axis", "guard": true, "onecall": false},
+ "polygon": {"prompts": {"detect": "detect", "trace": "trace_polygon", "focus": "focus", "fix": "fix_polygon"},
+             "wall_format": "polygon", "guard": false, "onecall": false,
+             "polygon": {"min_points": 4}},
+ "onecall": {"prompts": {"onecall": "onecall"}, "wall_format": "axis", "guard": false, "onecall": true,
+             "call": {"max_edge": 3000, "effort": "medium", "max_output_tokens": 32000}}
+}

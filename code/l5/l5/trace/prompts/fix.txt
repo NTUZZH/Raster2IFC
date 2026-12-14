@@ -1,0 +1,9 @@
+This image is a crop of an architectural floor plan, {W} x {H} pixels, origin at the top-left corner, x to the right and y downwards. {SCALEHINT} The translucent red overlay with thin red outlines is the current automatic tracing of the WALLS and COLUMNS. The numbered green boxes mark regions where the tracing was judged wrong:
+{BOXES}
+Inside these boxes only, redraw the walls and columns correctly. Every current wall segment whose centerline touches a green box, and every current column that touches a green box, will be DELETED and replaced by what you return, so return complete segments for every wall that passes through a box, from end to end of the drawn band, even where the segment extends beyond the box. Return nothing for walls and columns that do not touch any box.
+Current wall segments that touch the boxes (centerline end points a, b and thickness, crop pixels):
+{SEGS}
+Same conventions as before: one straight centerline per straight wall segment with its thickness in pixels measured across the drawn band; a band interrupted by a door or window opening is two segments; railings are traced as segments of kind "railing"; door openings, windows, furniture, fixtures, dimensions, grid lines and text are not walls; kind "wall", "curtain" or "railing"; columns as outline polygons.
+
+Reply with one compact JSON object and nothing else, integer coordinates in this crop's pixel frame:
+{"walls": [{"id": 1, "a": [x, y], "b": [x, y], "thickness_px": 12, "kind": "wall"}], "columns": [{"id": 1, "polygon": [[x, y], ...]}]}

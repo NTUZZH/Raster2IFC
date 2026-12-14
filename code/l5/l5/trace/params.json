@@ -1,0 +1,7 @@
+{
+ "effort_by_arm": {"anthropic": "xhigh"},
+ "detect": {"long_side": 2048, "allow_enlarge": true, "effort": "medium", "max_output_tokens": 8000},
+ "trace": {"max_edge": 3000, "pad_frac": 0.03, "min_crop_px": 16, "effort": "medium", "max_output_tokens": 24000},
+ "refine": {"rounds": 2, "effort": "medium", "focus_max_output_tokens": 8000, "fix_max_output_tokens": 16000,
+            "max_boxes": 12, "min_box_px": 40, "effect_gate_frac": 0.002, "overlay_alpha": 0.35}
+}

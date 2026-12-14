@@ -1,0 +1,245 @@
+{
+ "rule": "space-completeness rule as in data/rendered_holdout/rendered_quality.json, on the clean label of each storey's single tier and scale (written by code/l5/scripts/independent_check.py)",
+ "storeys": {
+  "x2_bimserver_4351/storey_0": {
+   "coverage": 0.925,
+   "interior_px": 202859,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_10/storey_0": {
+   "coverage": 0.706,
+   "interior_px": 120808,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_10/storey_1": {
+   "coverage": 0.531,
+   "interior_px": 75787,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_123/storey_0": {
+   "coverage": 0.356,
+   "interior_px": 206664,
+   "spaces_complete": false,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_128/storey_0": {
+   "coverage": 0.639,
+   "interior_px": 255468,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_128/storey_1": {
+   "coverage": 0.632,
+   "interior_px": 258320,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_128/storey_4": {
+   "coverage": 0.913,
+   "interior_px": 150493,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_139/storey_1": {
+   "coverage": 0.084,
+   "interior_px": 224375,
+   "spaces_complete": false,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_140/storey_0": {
+   "coverage": 1.0,
+   "interior_px": 238565,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_147/storey_0": {
+   "coverage": 1.0,
+   "interior_px": 46875,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_147/storey_1": {
+   "coverage": 1.0,
+   "interior_px": 46875,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_147/storey_4": {
+   "coverage": 1.0,
+   "interior_px": 32250,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_16/storey_0": {
+   "coverage": 1.0,
+   "interior_px": 156086,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_16/storey_1": {
+   "coverage": 1.0,
+   "interior_px": 121494,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_16/storey_2": {
+   "coverage": 1.0,
+   "interior_px": 46505,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_16/storey_3": {
+   "coverage": 1.0,
+   "interior_px": 46505,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_162/storey_0": {
+   "coverage": 0.999,
+   "interior_px": 19679,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_162/storey_1": {
+   "coverage": 1.0,
+   "interior_px": 15571,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_162/storey_2": {
+   "coverage": 1.0,
+   "interior_px": 15118,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_162/storey_3": {
+   "coverage": 1.0,
+   "interior_px": 15566,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_175/storey_0": {
+   "coverage": 0.603,
+   "interior_px": 153126,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_175/storey_12": {
+   "coverage": 0.983,
+   "interior_px": 126491,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_175/storey_3": {
+   "coverage": 0.66,
+   "interior_px": 66503,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_175/storey_9": {
+   "coverage": 0.987,
+   "interior_px": 60603,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_3/storey_0": {
+   "coverage": 0.376,
+   "interior_px": 163964,
+   "spaces_complete": false,
+   "label": "tier1/100/clean"
+  },
+  "x2_gni2025_model_45/storey_0": {
+   "coverage": 0.985,
+   "interior_px": 115434,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_45/storey_1": {
+   "coverage": 1.0,
+   "interior_px": 97057,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_45/storey_2": {
+   "coverage": 0.965,
+   "interior_px": 113471,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_45/storey_3": {
+   "coverage": 0.964,
+   "interior_px": 113500,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_46/storey_0": {
+   "coverage": 1.0,
+   "interior_px": 72000,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_46/storey_1": {
+   "coverage": 0.994,
+   "interior_px": 72402,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_46/storey_3": {
+   "coverage": 0.994,
+   "interior_px": 72266,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_gni2025_model_52/storey_0": {
+   "coverage": 0.573,
+   "interior_px": 39031,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_52/storey_3": {
+   "coverage": 0.562,
+   "interior_px": 19281,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_85/storey_0": {
+   "coverage": 0.966,
+   "interior_px": 24094,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_85/storey_1": {
+   "coverage": 0.968,
+   "interior_px": 21650,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_gni2025_model_85/storey_2": {
+   "coverage": 0.989,
+   "interior_px": 14608,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "x2_nbs_lakeside/storey_3": {
+   "coverage": 0.46,
+   "interior_px": 13054,
+   "spaces_complete": false,
+   "label": "tier1/200/clean"
+  },
+  "x2_samuel_macalister/storey_4": {
+   "coverage": 0.992,
+   "interior_px": 42474,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "x2_schultz_residence/storey_8": {
+   "coverage": 0.974,
+   "interior_px": 35370,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  }
+ }
+}

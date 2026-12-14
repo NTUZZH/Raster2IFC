@@ -1,0 +1,28 @@
+{
+ "version": "wallconv-params-v1 (frozen 2026-12-14 on the development drawings)",
+ "filled": {
+  "min_run_px": {"value": 1.0, "note": "filled sheets: a dark run at least this wide is a band (outlined: half a stroke width)"},
+  "ratio_lo": {"value": 0.25, "note": "filled sheets: lower plausibility bound of the drawn band against the record's thickness (outlined: drafting.ratio_lo on band = t + ws)"}
+ },
+ "read": {
+  "step_n": {"value": 0.25, "note": "px, sampling step across the wall"},
+  "along": {"value": 4.0, "note": "half-length of the along-wall averaging window, px"},
+  "pad_px": {"value": 6.0, "note": "the band of a station is the extent of the dark runs that overlap the IR band widened by this many px on each side"},
+  "centre_frac": {"value": 0.4, "note": "interior darkness = lowest averaged darkness over this central share of the band"},
+  "agree_px": {"value": 1.0, "note": "a station counts when its band is within this many px of the wall's median band"},
+  "min_stations": {"value": 5, "note": "fewest agreeing stations for a wall reading"},
+  "min_len_px": {"value": 10.0, "note": "shortest IR wall read"}
+ },
+ "vote": {
+  "wide_mm": {"value": 1.2, "note": "a band at least this wide (paper mm) shows a light interior when outlined"},
+  "wide_mm_binary": {"value": 1.5, "note": "the same on a binary sheet"},
+  "dark_filled": {"value": 0.5, "note": "interior darkness at or above which a band is solid"},
+  "dark_outlined": {"value": 0.3, "note": "interior darkness at or below which a wide band is outlined"},
+  "thin_mm": {"value": 0.4, "note": "a solid band at most this wide (paper mm) votes filled; 0 = off"}
+ },
+ "decide": {
+  "min_walls": {"value": 3, "note": "fewest votes for a sheet decision"},
+  "share": {"value": 0.8, "note": "share of the votes that must agree"},
+  "binary_share": {"value": 0.0005, "note": "binary sheet: fewer than this share of pixels strictly between black and white"}
+ }
+}

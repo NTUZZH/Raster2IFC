@@ -1,0 +1,8 @@
+# Training and serving environment of the adapters (Python 3.13.15, CUDA 13.0, one 48 GB GPU):
+#   torch==2.13.0+cu130, transformers==5.15.1, vllm==0.27.1 (serving), installed first; then these, with --no-deps:
+peft==0.21.2
+accelerate==1.15.0
+bitsandbytes==0.50.2
+fla-core==0.6.0
+flash-linear-attention==0.6.0
+# Serving Gemma 4 12B needs a second environment with the same vllm==0.27.1 and transformers==5.14.1 (model_specs.py).

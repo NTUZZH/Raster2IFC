@@ -1,0 +1,1757 @@
+{
+ "normalise": "Upper-case the printed text; fold A-umlaut, O-umlaut and A-ring to A, O and A; delete dots, hyphens, apostrophes, spaces and digits (MH1 -> MH, 'Tekn.' -> TEKN, 'auto-talli' -> AUTOTALLI, 'LASITETTU PARVEKE' -> LASITETTUPARVEKE). Then look the whole string up in 'map'. If the text contains + / \\ & , or ; before cleaning, split on those characters, clean each part, and join the parts with '+': this is a combined label. Look the joined key up in 'combined'; an unseen combination takes 'combined_default'. A combined label is NOT resolved by its first token by default, because all 90 combined labels in the 400 test SVGs (62 distinct) carry the official class Undefined (the annotator chose the type UserDefined). 'combined_first_token' gives the class of the first part for the same keys, because when the annotator kept one real type the stored label is a single token and the printed combination (OH+RT+K, ET+porras in the pilot) sits on a ground-truth room of the first part's class. For SAUNA, S and SA also accept the classes in 'accept_also' (Bath is what the 11 sauna rooms that the annotator typed Sauna carry; the other saunas are typed Undefined). Score a combined reading as correct if the ground-truth class equals either the 'combined' class or the 'combined_first_token' class. If the cleaned whole string is not in 'map' and the raw text has spaces, retry with the last word (Finnish head noun); otherwise the class is Undefined and the token goes to the unseen log. Empty or missing readings, and the literal 'UNDEFINED', mean no label (class Undefined, listed in 'no_label'). 'map' values are the class the official loader (house.py rooms_selected, folded to the 12 classes) assigns to a ground-truth room carrying that label, not the meaning of the word; for Outdoor spaces the scorer sets counts_as_room false.",
+ "classes": [
+  "Background",
+  "Outdoor",
+  "Wall",
+  "Kitchen",
+  "Living Room",
+  "Bed Room",
+  "Bath",
+  "Entry",
+  "Railing",
+  "Storage",
+  "Garage",
+  "Undefined"
+ ],
+ "map": {
+  "MH": "Bed Room",
+  "ULKOTILA": "Outdoor",
+  "OH": "Living Room",
+  "ET": "Entry",
+  "K": "Kitchen",
+  "WC": "Bath",
+  "VH": "Storage",
+  "TK": "Entry",
+  "PH": "Bath",
+  "PARVEKE": "Outdoor",
+  "H": "Undefined",
+  "VAR": "Storage",
+  "KH": "Bath",
+  "KHH": "Undefined",
+  "KPH": "Bath",
+  "TERASSI": "Outdoor",
+  "KEITTIO": "Kitchen",
+  "KUISTI": "Outdoor",
+  "PESUH": "Bath",
+  "AULA": "Entry",
+  "VARASTO": "Storage",
+  "AH": "Undefined",
+  "RT": "Living Room",
+  "KK": "Kitchen",
+  "TEKN": "Undefined",
+  "RUOK": "Living Room",
+  "AUTOTALLI": "Garage",
+  "AUTOKATOS": "Garage",
+  "PSH": "Bath",
+  "PUKUH": "Storage",
+  "TH": "Undefined",
+  "PARVI": "Undefined",
+  "R": "Living Room",
+  "PKH": "Storage",
+  "HALLI": "Undefined",
+  "ALKOVI": "Undefined",
+  "SAUNA": "Undefined",
+  "SH": "Bath",
+  "LASITETTUPARVEKE": "Outdoor",
+  "PESU": "Bath",
+  "APUK": "Kitchen",
+  "KATTH": "Undefined",
+  "TUPAK": "Kitchen",
+  "TUPA": "Undefined",
+  "ULLAKKO": "Undefined",
+  "ASK": "Undefined",
+  "AT": "Garage",
+  "KATOS": "Outdoor",
+  "KAYTAVA": "Undefined",
+  "PIHA": "Outdoor",
+  "LAMM": "Undefined",
+  "TYOH": "Undefined",
+  "RUOKAILU": "Living Room",
+  "S": "Undefined",
+  "TEKNTILA": "Undefined",
+  "PANNUH": "Undefined",
+  "KIRJASTO": "Undefined",
+  "PE": "Bath",
+  "LASITETTUTERASSI": "Outdoor",
+  "KOM": "Undefined",
+  "KELLARI": "Undefined",
+  "KATETTUTERASSI": "Outdoor",
+  "AUTOVAJA": "Garage",
+  "LEKRUM": "Undefined",
+  "OLESKELU": "Undefined",
+  "RH": "Living Room",
+  "LASITPARVEKE": "Undefined",
+  "AVOK": "Kitchen",
+  "KAYT": "Undefined",
+  "VILPOLA": "Outdoor",
+  "TYOTILA": "Undefined",
+  "KUIVH": "Undefined",
+  "KYLMIO": "Undefined",
+  "UIMAALLAS": "Undefined",
+  "POLTTOAINE": "Storage",
+  "VILORUM": "Undefined",
+  "PERSONALRUM": "Undefined",
+  "ULLAKKOVAR": "Undefined",
+  "OLJY": "Storage",
+  "MTILA": "Undefined",
+  "OLOHUONE": "Living Room",
+  "MAKUUHUONE": "Bed Room",
+  "PARV": "Outdoor",
+  "SA": "Undefined",
+  "HUONE": "Undefined",
+  "TARJH": "Undefined",
+  "PALVH": "Undefined",
+  "LASITETTU": "Undefined",
+  "ULKOET": "Undefined",
+  "SAILYTYSTILAA": "Undefined",
+  "KYLM": "Undefined",
+  "LASIPARVEKE": "Undefined",
+  "RUOKAILUTILA": "Living Room",
+  "TAKKAH": "Undefined",
+  "KURAET": "Undefined",
+  "OLJYS": "Undefined",
+  "TKH": "Undefined",
+  "ALVKOVI": "Undefined",
+  "ASUNTOPIHA": "Undefined",
+  "VILV": "Undefined",
+  "MAHDAUTOTALLI": "Undefined",
+  "TUPAKEITTIO": "Kitchen",
+  "KATOSPUUT": "Undefined",
+  "LJH": "Undefined",
+  "PATIO": "Outdoor",
+  "AVOKUISTI": "Undefined",
+  "AUTOSUOJA": "Garage",
+  "ULKVALVAR": "Storage",
+  "ASKTILA": "Undefined",
+  "PORRASAULA": "Undefined",
+  "LUKUTILA": "Undefined",
+  "OLESJELU": "Undefined",
+  "TVH": "Living Room",
+  "BARNWC": "Undefined",
+  "PERSWC": "Undefined",
+  "MONITOIMH": "Undefined",
+  "TEKNINENTILA": "Undefined",
+  "TAKKAVARAUS": "Undefined",
+  "AVOTERASSI": "Outdoor",
+  "LASITERASSI": "Undefined",
+  "PYORATYM": "Undefined",
+  "MONIKH": "Undefined",
+  "PUUTARHAV": "Undefined",
+  "AITTA": "Storage",
+  "APUKEITTIO": "Kitchen",
+  "PUKUHUONE": "Storage",
+  "AUTO": "Undefined",
+  "LEPOHUONE": "Undefined",
+  "MUUTOS": "Undefined",
+  "TSTO": "Undefined",
+  "SPK": "Undefined",
+  "SISTULO": "Undefined",
+  "TORNIHUONE": "Undefined",
+  "VAJA": "Storage",
+  "TYOHUONE": "Undefined",
+  "KEITTOK": "Undefined",
+  "LJ": "Undefined",
+  "LASITETTUHUONE": "Undefined",
+  "KELL": "Undefined",
+  "SK": "Undefined",
+  "SKAFFERI": "Undefined",
+  "TUULIKAAPPI": "Entry",
+  "KYLPYHUONE": "Bath",
+  "VAATEHUONE": "Storage",
+  "KT": "Kitchen",
+  "KEITTOTILA": "Kitchen",
+  "KEITTIOTILA": "Kitchen",
+  "KODINH": "Undefined",
+  "KODINHOITOHUONE": "Undefined",
+  "PESUHUONE": "Bath",
+  "ETEINEN": "Entry",
+  "VARASTOTILA": "Storage",
+  "TEKNISET": "Undefined",
+  "AK": "Garage",
+  "KUIST": "Outdoor",
+  "ALK": "Undefined",
+  "ASKARTELU": "Undefined",
+  "RUOKAHUONE": "Living Room",
+  "SUIHKUHUONE": "Bath",
+  "WCTILA": "Bath",
+  "PORRAS": "Undefined",
+  "PORRASHUONE": "Undefined",
+  "VESIKATTO": "Outdoor",
+  "LAITURI": "Outdoor",
+  "PUUTARHA": "Outdoor",
+  "KATTOTERASSI": "Outdoor"
+ },
+ "combined": {
+  "KHH+PH": "Undefined",
+  "KEITTIO+RT": "Undefined",
+  "OH+RT+K": "Undefined",
+  "RT+K": "Undefined",
+  "ET+PORRAS": "Undefined",
+  "R+K": "Undefined",
+  "KPH+WC": "Undefined",
+  "TH+H": "Undefined",
+  "TVH+OH": "Undefined",
+  "WC+KHH": "Undefined",
+  "TH+MH": "Undefined",
+  "KHH+PKH": "Undefined",
+  "AULA+MH": "Undefined",
+  "PSH+WC": "Undefined",
+  "TERASSI+PARVEKE": "Undefined",
+  "PESUH+WC": "Undefined",
+  "KHH+PSH": "Undefined",
+  "PH+WC": "Undefined",
+  "VAR+KELL": "Undefined",
+  "WC+PH": "Undefined",
+  "K+RT": "Undefined",
+  "KH+WC": "Undefined",
+  "WC+PESU": "Undefined",
+  "OLESKELU+RUOK": "Undefined",
+  "ASK+MH": "Undefined",
+  "PUKUH+KHH": "Undefined",
+  "K+R": "Undefined",
+  "OH+RUOK": "Undefined",
+  "KHH+WC": "Undefined",
+  "PH+KHH": "Undefined",
+  "MH+TYOH": "Undefined",
+  "VAR+HARRASTET": "Undefined",
+  "VAR+PYORAT": "Undefined",
+  "KHH+TEKN": "Undefined",
+  "VH+VAR": "Undefined",
+  "VH+PU": "Undefined",
+  "WC+S": "Undefined",
+  "ET+KAYTAVA": "Undefined",
+  "TH+KHH": "Undefined",
+  "PH+KH": "Undefined",
+  "OH+K": "Undefined",
+  "PH+PKH": "Undefined",
+  "K+RUOKAILU": "Undefined",
+  "VAR+TEKN": "Undefined",
+  "K+RUOK": "Undefined",
+  "MH+OLESKELU": "Undefined",
+  "ET+AULU": "Undefined",
+  "PKH+KHH": "Undefined",
+  "H+KK": "Undefined",
+  "SH+WC": "Undefined",
+  "MH+TH": "Undefined",
+  "PKH+AK": "Undefined",
+  "PUKUH+APUK": "Undefined",
+  "KIRJASTO+TYOH": "Undefined",
+  "KHH+PUKUH": "Undefined",
+  "KH+PE": "Undefined",
+  "WC+SH": "Undefined",
+  "SAUNA+PESUH": "Undefined",
+  "VERSTAS+TYOH": "Undefined",
+  "VH+ET": "Undefined",
+  "WC+N": "Undefined",
+  "WC+M": "Undefined"
+ },
+ "combined_default": "Undefined",
+ "combined_first_token": {
+  "KHH+PH": "Undefined",
+  "KEITTIO+RT": "Kitchen",
+  "OH+RT+K": "Living Room",
+  "RT+K": "Living Room",
+  "ET+PORRAS": "Entry",
+  "R+K": "Living Room",
+  "KPH+WC": "Bath",
+  "TH+H": "Undefined",
+  "TVH+OH": "Living Room",
+  "WC+KHH": "Bath",
+  "TH+MH": "Undefined",
+  "KHH+PKH": "Undefined",
+  "AULA+MH": "Entry",
+  "PSH+WC": "Bath",
+  "TERASSI+PARVEKE": "Outdoor",
+  "PESUH+WC": "Bath",
+  "KHH+PSH": "Undefined",
+  "PH+WC": "Bath",
+  "VAR+KELL": "Storage",
+  "WC+PH": "Bath",
+  "K+RT": "Kitchen",
+  "KH+WC": "Bath",
+  "WC+PESU": "Bath",
+  "OLESKELU+RUOK": "Undefined",
+  "ASK+MH": "Undefined",
+  "PUKUH+KHH": "Storage",
+  "K+R": "Kitchen",
+  "OH+RUOK": "Living Room",
+  "KHH+WC": "Undefined",
+  "PH+KHH": "Bath",
+  "MH+TYOH": "Bed Room",
+  "VAR+HARRASTET": "Storage",
+  "VAR+PYORAT": "Storage",
+  "KHH+TEKN": "Undefined",
+  "VH+VAR": "Storage",
+  "VH+PU": "Storage",
+  "WC+S": "Bath",
+  "ET+KAYTAVA": "Entry",
+  "TH+KHH": "Undefined",
+  "PH+KH": "Bath",
+  "OH+K": "Living Room",
+  "PH+PKH": "Bath",
+  "K+RUOKAILU": "Kitchen",
+  "VAR+TEKN": "Storage",
+  "K+RUOK": "Kitchen",
+  "MH+OLESKELU": "Bed Room",
+  "ET+AULU": "Entry",
+  "PKH+KHH": "Storage",
+  "H+KK": "Undefined",
+  "SH+WC": "Bath",
+  "MH+TH": "Bed Room",
+  "PKH+AK": "Storage",
+  "PUKUH+APUK": "Storage",
+  "KIRJASTO+TYOH": "Undefined",
+  "KHH+PUKUH": "Undefined",
+  "KH+PE": "Bath",
+  "WC+SH": "Bath",
+  "SAUNA+PESUH": "Undefined",
+  "VERSTAS+TYOH": "Undefined",
+  "VH+ET": "Storage",
+  "WC+N": "Bath",
+  "WC+M": "Bath"
+ },
+ "outdoor": [
+  "AVOTERASSI",
+  "KATETTUTERASSI",
+  "KATOS",
+  "KATTOTERASSI",
+  "KUIST",
+  "KUISTI",
+  "LAITURI",
+  "LASITETTUPARVEKE",
+  "LASITETTUTERASSI",
+  "PARV",
+  "PARVEKE",
+  "PATIO",
+  "PIHA",
+  "PUUTARHA",
+  "TERASSI",
+  "ULKOTILA",
+  "VESIKATTO",
+  "VILPOLA"
+ ],
+ "no_label": [
+  "UNDEFINED",
+  "Undefined",
+  ""
+ ],
+ "alternatives": {
+  "OH": {
+   "chosen": "Living Room",
+   "observed": {
+    "Living Room": 320,
+    "Undefined": 1
+   }
+  },
+  "PARVEKE": {
+   "chosen": "Outdoor",
+   "observed": {
+    "Outdoor": 112,
+    "Undefined": 1
+   }
+  },
+  "SAUNA": {
+   "chosen": "Undefined",
+   "observed": {
+    "Bath": 11,
+    "Undefined": 8
+   }
+  }
+ },
+ "accept_also": {
+  "SAUNA": [
+   "Bath"
+  ],
+  "S": [
+   "Bath"
+  ],
+  "SA": [
+   "Bath"
+  ]
+ },
+ "aliases_not_seen_as_svg_label": {
+  "OLOHUONE": "OH",
+  "MAKUUHUONE": "MH",
+  "TUULIKAAPPI": "TK",
+  "KYLPYHUONE": "KPH",
+  "VAATEHUONE": "VH",
+  "KT": "KEITTIO",
+  "KEITTOTILA": "KEITTIO",
+  "KEITTIOTILA": "KEITTIO",
+  "PARV": "PARVEKE",
+  "HUONE": "H",
+  "KODINH": "KHH",
+  "KODINHOITOHUONE": "KHH",
+  "PESUHUONE": "PESUH",
+  "ETEINEN": "ET",
+  "VARASTOTILA": "VARASTO",
+  "TEKNISET": "TEKN",
+  "AK": "AUTOKATOS",
+  "KUIST": "KUISTI",
+  "ALK": "ALKOVI",
+  "ASKARTELU": "ASK",
+  "RUOKAHUONE": "RH",
+  "SUIHKUHUONE": "SH",
+  "WCTILA": "WC"
+ },
+ "unmapped_seen": [
+  "SPK",
+  "SK",
+  "TSTO",
+  "AH",
+  "TH",
+  "LAMM",
+  "KURAET",
+  "MTILA",
+  "TKH"
+ ],
+ "unmapped_seen_note": "Every token seen in the 400 SVGs and in the pilot10 replies has a class in map (observed official class, or the class of its alias target). These tokens are the ones whose abbreviation could not be decoded with confidence; their class is the observed one (Undefined in every case), so an unseen variant of them cannot be mapped by meaning. Unresolved cleaned strings met in the pilot replies: none.",
+ "gloss": {
+  "MH": "makuuhuone, bedroom",
+  "ULKOTILA": "ulkotila, outdoor space",
+  "OH": "olohuone, living room",
+  "ET": "eteinen, entry hall",
+  "K": "keittio, kitchen",
+  "WC": "water closet, toilet",
+  "VH": "vaatehuone, walk-in closet",
+  "TK": "tuulikaappi, vestibule",
+  "PH": "pesuhuone, washroom",
+  "PARVEKE": "parveke, balcony",
+  "H": "huone, room",
+  "VAR": "varasto, storage",
+  "KH": "kylpyhuone, bathroom",
+  "KHH": "kodinhoitohuone, utility room",
+  "KPH": "kylpyhuone, bathroom",
+  "TERASSI": "terassi, terrace",
+  "KEITTIO": "keittio, kitchen",
+  "KUISTI": "kuisti, porch",
+  "PESUH": "pesuhuone, washroom",
+  "AULA": "aula, lobby or hall",
+  "VARASTO": "varasto, storage",
+  "AH": "unclear, generic room",
+  "RT": "ruokailutila, dining area",
+  "KK": "keittokomero, kitchenette",
+  "TEKN": "tekninen tila, technical room",
+  "RUOK": "ruokailu, dining",
+  "AUTOTALLI": "autotalli, garage",
+  "AUTOKATOS": "autokatos, carport",
+  "PSH": "pesuhuone, washroom",
+  "PUKUH": "pukuhuone, dressing room",
+  "TH": "unclear (tyohuone, takkahuone or technical room)",
+  "PARVI": "parvi, loft",
+  "R": "ruokailu or ruokahuone, dining",
+  "PKH": "pukuhuone, dressing room",
+  "HALLI": "halli, hall",
+  "ALKOVI": "alkovi, alcove",
+  "SAUNA": "sauna",
+  "SH": "suihkuhuone, shower room",
+  "PESU": "pesuhuone, washroom",
+  "APUK": "apukeittio, auxiliary kitchen",
+  "KATTH": "kattilahuone, boiler room",
+  "TUPAK": "tupakeittio, farmhouse kitchen",
+  "TUPA": "tupa, main room of a cottage",
+  "ULLAKKO": "ullakko, attic",
+  "ASK": "askartelu, hobby room",
+  "AT": "autotalli, garage",
+  "KATOS": "katos, canopy",
+  "KAYTAVA": "kaytava, corridor",
+  "PIHA": "piha, yard",
+  "LAMM": "unclear (lammitys, heating)",
+  "TYOH": "tyohuone, study",
+  "RUOKAILU": "ruokailu, dining",
+  "S": "sauna",
+  "PANNUH": "pannuhuone, boiler room",
+  "KIRJASTO": "kirjasto, library",
+  "PE": "pesuhuone (truncated), washroom",
+  "KOM": "komero, closet",
+  "KELLARI": "kellari, cellar",
+  "AUTOVAJA": "autovaja, car shed",
+  "OLESKELU": "oleskelu, lounge",
+  "RH": "ruokahuone, dining room",
+  "AVOK": "avokeittio, open kitchen",
+  "KUIVH": "kuivaushuone, drying room",
+  "UIMAALLAS": "uima-allas, swimming pool",
+  "MTILA": "probably maerkatila, wet space",
+  "SA": "sauna",
+  "HUONE": "huone, room",
+  "KURAET": "probably kuraeteinen, mud room",
+  "TKH": "probably tekninen huone, technical room",
+  "LJH": "lammonjakohuone, heat distribution room",
+  "TSTO": "undecoded",
+  "SPK": "undecoded",
+  "LJ": "lammonjakohuone, heat distribution room",
+  "SK": "undecoded",
+  "KT": "keittotila, kitchen area",
+  "AK": "autokatos, carport",
+  "PORRAS": "porras, stair"
+ },
+ "evidence": {
+  "svg_label_counts_by_official_class_and_pilot_read_counts": {
+   "MH": {
+    "svg": {
+     "Bed Room": 636
+    },
+    "pilot": {
+     "Bed Room": 9
+    }
+   },
+   "ULKOTILA": {
+    "svg": {
+     "Outdoor": 388
+    }
+   },
+   "OH": {
+    "svg": {
+     "Living Room": 316,
+     "Undefined": 1
+    },
+    "pilot": {
+     "Living Room": 4
+    }
+   },
+   "ET": {
+    "svg": {
+     "Entry": 311
+    },
+    "pilot": {
+     "Entry": 6
+    }
+   },
+   "K": {
+    "svg": {
+     "Kitchen": 251
+    },
+    "pilot": {
+     "Kitchen": 3
+    }
+   },
+   "WC": {
+    "svg": {
+     "Bath": 239
+    },
+    "pilot": {
+     "Bath": 6
+    }
+   },
+   "VH": {
+    "svg": {
+     "Storage": 196
+    },
+    "pilot": {
+     "Storage": 4
+    }
+   },
+   "TK": {
+    "svg": {
+     "Entry": 131
+    },
+    "pilot": {
+     "Entry": 1
+    }
+   },
+   "PH": {
+    "svg": {
+     "Bath": 114
+    },
+    "pilot": {
+     "Bath": 1
+    }
+   },
+   "PARVEKE": {
+    "svg": {
+     "Outdoor": 110,
+     "Undefined": 1
+    },
+    "pilot": {
+     "Outdoor": 2
+    }
+   },
+   "H": {
+    "svg": {
+     "Undefined": 104
+    },
+    "pilot": {
+     "Undefined": 4
+    }
+   },
+   "VAR": {
+    "svg": {
+     "Storage": 106
+    },
+    "pilot": {
+     "Storage": 1
+    }
+   },
+   "KH": {
+    "svg": {
+     "Bath": 82
+    },
+    "pilot": {
+     "Bath": 2
+    }
+   },
+   "KHH": {
+    "svg": {
+     "Undefined": 80
+    }
+   },
+   "KPH": {
+    "svg": {
+     "Bath": 76
+    },
+    "pilot": {
+     "Bath": 2
+    }
+   },
+   "TERASSI": {
+    "svg": {
+     "Outdoor": 76
+    },
+    "pilot": {
+     "Outdoor": 2
+    }
+   },
+   "KEITTIO": {
+    "svg": {
+     "Kitchen": 60
+    },
+    "pilot": {
+     "Kitchen": 3
+    }
+   },
+   "KUISTI": {
+    "svg": {
+     "Outdoor": 53
+    }
+   },
+   "PESUH": {
+    "svg": {
+     "Bath": 38
+    },
+    "pilot": {
+     "Bath": 1
+    }
+   },
+   "AULA": {
+    "svg": {
+     "Entry": 34
+    }
+   },
+   "VARASTO": {
+    "svg": {
+     "Storage": 30
+    },
+    "pilot": {
+     "Storage": 2
+    }
+   },
+   "AH": {
+    "svg": {
+     "Undefined": 30
+    }
+   },
+   "RT": {
+    "svg": {
+     "Living Room": 25
+    }
+   },
+   "KK": {
+    "svg": {
+     "Kitchen": 25
+    }
+   },
+   "TEKN": {
+    "svg": {
+     "Undefined": 23
+    },
+    "pilot": {
+     "Undefined": 1
+    }
+   },
+   "RUOK": {
+    "svg": {
+     "Living Room": 24
+    }
+   },
+   "AUTOTALLI": {
+    "svg": {
+     "Garage": 21
+    },
+    "pilot": {
+     "Garage": 1
+    }
+   },
+   "AUTOKATOS": {
+    "svg": {
+     "Garage": 19
+    }
+   },
+   "PSH": {
+    "svg": {
+     "Bath": 18
+    },
+    "pilot": {
+     "Bath": 1
+    }
+   },
+   "PUKUH": {
+    "svg": {
+     "Storage": 19
+    }
+   },
+   "TH": {
+    "svg": {
+     "Undefined": 18
+    }
+   },
+   "PARVI": {
+    "svg": {
+     "Undefined": 16
+    },
+    "pilot": {
+     "Undefined": 1
+    }
+   },
+   "R": {
+    "svg": {
+     "Living Room": 16
+    }
+   },
+   "PKH": {
+    "svg": {
+     "Storage": 15
+    }
+   },
+   "HALLI": {
+    "svg": {
+     "Undefined": 14
+    }
+   },
+   "ALKOVI": {
+    "svg": {
+     "Undefined": 13
+    }
+   },
+   "SAUNA": {
+    "svg": {
+     "Bath": 11
+    },
+    "pilot": {
+     "Undefined": 8
+    }
+   },
+   "SH": {
+    "svg": {
+     "Bath": 11
+    }
+   },
+   "LASITETTUPARVEKE": {
+    "svg": {
+     "Outdoor": 10
+    }
+   },
+   "PESU": {
+    "svg": {
+     "Bath": 10
+    }
+   },
+   "APUK": {
+    "svg": {
+     "Kitchen": 10
+    }
+   },
+   "KATTH": {
+    "svg": {
+     "Undefined": 9
+    }
+   },
+   "TUPAK": {
+    "svg": {
+     "Kitchen": 8
+    },
+    "pilot": {
+     "Kitchen": 1
+    }
+   },
+   "TUPA": {
+    "svg": {
+     "Undefined": 9
+    }
+   },
+   "ULLAKKO": {
+    "svg": {
+     "Undefined": 8
+    },
+    "pilot": {
+     "Undefined": 1
+    }
+   },
+   "ASK": {
+    "svg": {
+     "Undefined": 8
+    }
+   },
+   "AT": {
+    "svg": {
+     "Garage": 7
+    }
+   },
+   "KATOS": {
+    "svg": {
+     "Outdoor": 7
+    }
+   },
+   "KAYTAVA": {
+    "svg": {
+     "Undefined": 7
+    }
+   },
+   "PIHA": {
+    "svg": {
+     "Outdoor": 6
+    }
+   },
+   "LAMM": {
+    "svg": {
+     "Undefined": 5
+    }
+   },
+   "TYOH": {
+    "svg": {
+     "Undefined": 5
+    }
+   },
+   "RUOKAILU": {
+    "svg": {
+     "Living Room": 4
+    }
+   },
+   "S": {
+    "same_as": "SAUNA"
+   },
+   "TEKNTILA": {
+    "svg": {
+     "Undefined": 4
+    }
+   },
+   "PANNUH": {
+    "svg": {
+     "Undefined": 4
+    }
+   },
+   "KIRJASTO": {
+    "svg": {
+     "Undefined": 4
+    }
+   },
+   "PE": {
+    "svg": {
+     "Bath": 3
+    },
+    "pilot": {
+     "Bath": 1
+    }
+   },
+   "LASITETTUTERASSI": {
+    "svg": {
+     "Outdoor": 4
+    }
+   },
+   "KOM": {
+    "svg": {
+     "Undefined": 3
+    }
+   },
+   "KELLARI": {
+    "svg": {
+     "Undefined": 3
+    }
+   },
+   "KATETTUTERASSI": {
+    "svg": {
+     "Outdoor": 3
+    }
+   },
+   "AUTOVAJA": {
+    "svg": {
+     "Garage": 3
+    }
+   },
+   "LEKRUM": {
+    "svg": {
+     "Undefined": 3
+    }
+   },
+   "OLESKELU": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "RH": {
+    "svg": {
+     "Living Room": 2
+    }
+   },
+   "LASITPARVEKE": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "AVOK": {
+    "svg": {
+     "Kitchen": 2
+    }
+   },
+   "KAYT": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "VILPOLA": {
+    "svg": {
+     "Outdoor": 2
+    }
+   },
+   "TYOTILA": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "KUIVH": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "KYLMIO": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "UIMAALLAS": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "POLTTOAINE": {
+    "svg": {
+     "Storage": 2
+    }
+   },
+   "VILORUM": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "PERSONALRUM": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "ULLAKKOVAR": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "OLJY": {
+    "svg": {
+     "Storage": 2
+    }
+   },
+   "MTILA": {
+    "svg": {
+     "Undefined": 2
+    }
+   },
+   "OLOHUONE": {
+    "alias_of": "OH",
+    "pilot": {
+     "Living Room": 2
+    }
+   },
+   "MAKUUHUONE": {
+    "alias_of": "MH",
+    "pilot": {
+     "Bed Room": 2
+    }
+   },
+   "PARV": {
+    "alias_of": "PARVEKE",
+    "pilot": {
+     "Outdoor": 2
+    }
+   },
+   "SA": {
+    "same_as": "SAUNA"
+   },
+   "HUONE": {
+    "alias_of": "H",
+    "pilot": {
+     "Undefined": 2
+    }
+   },
+   "TARJH": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "PALVH": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "LASITETTU": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "ULKOET": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "SAILYTYSTILAA": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "KYLM": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "LASIPARVEKE": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "RUOKAILUTILA": {
+    "svg": {
+     "Living Room": 1
+    }
+   },
+   "TAKKAH": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "KURAET": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "OLJYS": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TKH": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "ALVKOVI": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "ASUNTOPIHA": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "VILV": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "MAHDAUTOTALLI": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TUPAKEITTIO": {
+    "svg": {
+     "Kitchen": 1
+    }
+   },
+   "KATOSPUUT": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "LJH": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "PATIO": {
+    "svg": {
+     "Outdoor": 1
+    }
+   },
+   "AVOKUISTI": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "AUTOSUOJA": {
+    "svg": {
+     "Garage": 1
+    }
+   },
+   "ULKVALVAR": {
+    "svg": {
+     "Storage": 1
+    }
+   },
+   "ASKTILA": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "PORRASAULA": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "LUKUTILA": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "OLESJELU": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TVH": {
+    "svg": {
+     "Living Room": 1
+    }
+   },
+   "BARNWC": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "PERSWC": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "MONITOIMH": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TEKNINENTILA": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TAKKAVARAUS": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "AVOTERASSI": {
+    "svg": {
+     "Outdoor": 1
+    }
+   },
+   "LASITERASSI": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "PYORATYM": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "MONIKH": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "PUUTARHAV": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "AITTA": {
+    "svg": {
+     "Storage": 1
+    }
+   },
+   "APUKEITTIO": {
+    "svg": {
+     "Kitchen": 1
+    }
+   },
+   "PUKUHUONE": {
+    "svg": {
+     "Storage": 1
+    }
+   },
+   "AUTO": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "LEPOHUONE": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "MUUTOS": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TSTO": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "SPK": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "SISTULO": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TORNIHUONE": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "VAJA": {
+    "svg": {
+     "Storage": 1
+    }
+   },
+   "TYOHUONE": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "KEITTOK": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "LJ": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "LASITETTUHUONE": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "KELL": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "SK": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "SKAFFERI": {
+    "svg": {
+     "Undefined": 1
+    }
+   },
+   "TUULIKAAPPI": {
+    "alias_of": "TK",
+    "pilot": {
+     "Entry": 1
+    }
+   },
+   "KYLPYHUONE": {
+    "alias_of": "KPH",
+    "pilot": {
+     "Bath": 1
+    }
+   },
+   "VAATEHUONE": {
+    "alias_of": "VH",
+    "pilot": {
+     "Storage": 1
+    }
+   },
+   "KT": {
+    "alias_of": "KEITTIO",
+    "pilot": {
+     "Kitchen": 1
+    }
+   },
+   "KEITTOTILA": {
+    "alias_of": "KEITTIO"
+   },
+   "KEITTIOTILA": {
+    "alias_of": "KEITTIO"
+   },
+   "KODINH": {
+    "alias_of": "KHH"
+   },
+   "KODINHOITOHUONE": {
+    "alias_of": "KHH"
+   },
+   "PESUHUONE": {
+    "alias_of": "PESUH"
+   },
+   "ETEINEN": {
+    "alias_of": "ET"
+   },
+   "VARASTOTILA": {
+    "alias_of": "VARASTO"
+   },
+   "TEKNISET": {
+    "alias_of": "TEKN"
+   },
+   "AK": {
+    "alias_of": "AUTOKATOS"
+   },
+   "KUIST": {
+    "alias_of": "KUISTI"
+   },
+   "ALK": {
+    "alias_of": "ALKOVI"
+   },
+   "ASKARTELU": {
+    "alias_of": "ASK"
+   },
+   "RUOKAHUONE": {
+    "alias_of": "RH"
+   },
+   "SUIHKUHUONE": {
+    "alias_of": "SH"
+   },
+   "WCTILA": {
+    "alias_of": "WC"
+   },
+   "PORRAS": {
+    "rule": "unobserved; class of the equivalent SVG type under house.py"
+   },
+   "PORRASHUONE": {
+    "rule": "unobserved; class of the equivalent SVG type under house.py"
+   },
+   "VESIKATTO": {
+    "rule": "unobserved; class of the equivalent SVG type under house.py"
+   },
+   "LAITURI": {
+    "rule": "unobserved; class of the equivalent SVG type under house.py"
+   },
+   "PUUTARHA": {
+    "rule": "unobserved; class of the equivalent SVG type under house.py"
+   },
+   "KATTOTERASSI": {
+    "rule": "unobserved; class of the equivalent SVG type under house.py"
+   }
+  },
+  "combined": {
+   "KHH+PH": {
+    "svg": {
+     "Undefined": 6
+    },
+    "pilot": {
+     "Undefined": 1
+    }
+   },
+   "KHH+PKH": {
+    "svg": {
+     "Undefined": 5
+    },
+    "pilot": {}
+   },
+   "WC+PH": {
+    "svg": {
+     "Undefined": 5
+    },
+    "pilot": {}
+   },
+   "WC+KHH": {
+    "svg": {
+     "Undefined": 3
+    },
+    "pilot": {}
+   },
+   "TVH+OH": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "PH+WC": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "KPH+WC": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "OH+RT+K": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {
+     "Living Room": 1
+    }
+   },
+   "VAR+TEKN": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "K+R": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "K+RT": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "TH+H": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "PH+KHH": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "K+RUOK": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "PUKUH+KHH": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "KHH+PUKUH": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "TH+MH": {
+    "svg": {
+     "Undefined": 2
+    },
+    "pilot": {}
+   },
+   "TH+KHH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "PESUH+WC": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "VH+PU": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "TERASSI+PARVEKE": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KH+PE": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KH+WC": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "MH+TYOH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "VERSTAS+TYOH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "MH+TH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "ET+AULU": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "R+K": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KHH+PSH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "ASK+MH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "VAR+HARRASTET": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "WC+M": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "VH+VAR": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "PKH+AK": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "VAR+PYORAT": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KHH+TEKN": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "H+KK": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "RT+K": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "PSH+WC": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "PH+KH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "ET+PORRAS": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {
+     "Entry": 1
+    }
+   },
+   "AULA+MH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "OLESKELU+RUOK": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "SAUNA+PESUH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "VH+ET": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KEITTIO+RT": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "PUKUH+APUK": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "ET+KAYTAVA": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "K+RUOKAILU": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KHH+WC": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "PKH+KHH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "WC+S": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KIRJASTO+TYOH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "WC+SH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "OH+K": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "PH+PKH": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "WC+N": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "WC+PESU": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "SH+WC": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "MH+OLESKELU": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "VAR+KELL": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "OH+RUOK": {
+    "svg": {
+     "Undefined": 1
+    },
+    "pilot": {}
+   },
+   "KODINH+PUKUH": {
+    "svg": {},
+    "pilot": {
+     "Undefined": 1
+    }
+   }
+  }
+ },
+ "counts": {
+  "svg_files": 400,
+  "space_elements": 5012,
+  "unlabelled_spaces": 936,
+  "labelled_spaces": 4076,
+  "distinct_single_tokens_svg": 136,
+  "distinct_combined_svg": 62,
+  "pilot_reads_detect": 84
+ }
+}

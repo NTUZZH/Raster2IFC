@@ -1,0 +1,268 @@
+{
+ "rule": "interior revised the same day. interior = the pixels of the clean 1024 canvas that are neither ink (ground-truth walls, doors and windows) nor outside, where outside = the flood from the four canvas corners through the pixels left unsealed by a 25 px square dilation of the ink, grown back by the same 25 px square (a morphological closing of the ink; l5/eval/ignore.py). coverage = share of the interior that carries a ground-truth space. spaces_complete = coverage >= 0.5. A storey with spaces_complete false keeps its wall and opening scores; for the room class the interior area without a space is an ignore region. excluded = the building's rendered sheets do not show its walls (source IFC walls without solid geometry) and it leaves the benchmark.",
+ "excluded_buildings": {
+  "auckland_svaleveien8": "46 of 57 IfcWall entities carry only a Curve2D representation; the rendered sheets show 6 to 7 walls for 7 to 8 rooms (found in the R2 pilot, sheet storey_1 tier0 100 clean, room IoU 0.000)"
+ },
+ "storeys": {
+  "auckland_convenience_store/storey_4": {
+   "coverage": 0.995,
+   "interior_px": 86347,
+   "spaces_complete": true
+  },
+  "auckland_digitalhub/storey_1": {
+   "coverage": 0.998,
+   "interior_px": 77027,
+   "spaces_complete": true
+  },
+  "auckland_digitalhub/storey_2": {
+   "coverage": 1.0,
+   "interior_px": 76368,
+   "spaces_complete": true
+  },
+  "auckland_fzk_haus/storey_0": {
+   "coverage": 1.0,
+   "interior_px": 60427,
+   "spaces_complete": true
+  },
+  "auckland_holter_tower/storey_2": {
+   "coverage": 0.258,
+   "interior_px": 91501,
+   "spaces_complete": false
+  },
+  "auckland_institute_var2/storey_0": {
+   "coverage": 0.998,
+   "interior_px": 66992,
+   "spaces_complete": true
+  },
+  "auckland_institute_var2/storey_1": {
+   "coverage": 0.997,
+   "interior_px": 67596,
+   "spaces_complete": true
+  },
+  "auckland_institute_var2/storey_2": {
+   "coverage": 0.998,
+   "interior_px": 65511,
+   "spaces_complete": true
+  },
+  "auckland_institute_var2/storey_3": {
+   "coverage": 0.998,
+   "interior_px": 65403,
+   "spaces_complete": true
+  },
+  "auckland_office_cv2/storey_0": {
+   "coverage": 1.0,
+   "interior_px": 46341,
+   "spaces_complete": true
+  },
+  "auckland_office_cv2/storey_1": {
+   "coverage": 1.0,
+   "interior_px": 46467,
+   "spaces_complete": true
+  },
+  "auckland_office_cv2/storey_2": {
+   "coverage": 1.0,
+   "interior_px": 46467,
+   "spaces_complete": true
+  },
+  "auckland_office_cv2/storey_3": {
+   "coverage": 1.0,
+   "interior_px": 46467,
+   "spaces_complete": true
+  },
+  "auckland_rac_advanced_sample/storey_0": {
+   "coverage": 0.993,
+   "interior_px": 101818,
+   "spaces_complete": true
+  },
+  "auckland_rac_advanced_sample/storey_1": {
+   "coverage": 0.971,
+   "interior_px": 107556,
+   "spaces_complete": true
+  },
+  "auckland_rac_advanced_sample/storey_2": {
+   "coverage": 0.913,
+   "interior_px": 105475,
+   "spaces_complete": true
+  },
+  "auckland_smiley_west/storey_0": {
+   "coverage": 0.995,
+   "interior_px": 33595,
+   "spaces_complete": true
+  },
+  "auckland_smiley_west/storey_1": {
+   "coverage": 0.99,
+   "interior_px": 34470,
+   "spaces_complete": true
+  },
+  "auckland_smiley_west/storey_2": {
+   "coverage": 0.995,
+   "interior_px": 33958,
+   "spaces_complete": true
+  },
+  "auckland_smiley_west/storey_3": {
+   "coverage": 0.995,
+   "interior_px": 33933,
+   "spaces_complete": true
+  },
+  "auckland_svaleveien8/storey_0": {
+   "coverage": 0.495,
+   "interior_px": 503,
+   "spaces_complete": false
+  },
+  "auckland_svaleveien8/storey_1": {
+   "coverage": 0.427,
+   "interior_px": 506,
+   "spaces_complete": false
+  },
+  "auckland_trapelo/storey_1": {
+   "coverage": 0.948,
+   "interior_px": 64716,
+   "spaces_complete": true
+  },
+  "auckland_trapelo/storey_2": {
+   "coverage": 0.973,
+   "interior_px": 122686,
+   "spaces_complete": true
+  },
+  "auckland_trapelo/storey_3": {
+   "coverage": 0.931,
+   "interior_px": 59138,
+   "spaces_complete": true
+  },
+  "auckland_ufcspa/storey_1": {
+   "coverage": 0.991,
+   "interior_px": 82358,
+   "spaces_complete": true
+  },
+  "bs_clinic/storey_1": {
+   "coverage": 0.977,
+   "interior_px": 160234,
+   "spaces_complete": true
+  },
+  "bs_clinic/storey_2": {
+   "coverage": 0.975,
+   "interior_px": 119107,
+   "spaces_complete": true
+  },
+  "bs_duplex/storey_1": {
+   "coverage": 1.0,
+   "interior_px": 75037,
+   "spaces_complete": true
+  },
+  "bs_duplex/storey_2": {
+   "coverage": 0.942,
+   "interior_px": 71956,
+   "spaces_complete": true
+  },
+  "bs_esplanades/storey_1": {
+   "coverage": 0.934,
+   "interior_px": 61283,
+   "spaces_complete": true
+  },
+  "bs_esplanades/storey_2": {
+   "coverage": 0.976,
+   "interior_px": 58445,
+   "spaces_complete": true
+  },
+  "bs_esplanades/storey_4": {
+   "coverage": 0.975,
+   "interior_px": 58394,
+   "spaces_complete": true
+  },
+  "bs_esplanades/storey_5": {
+   "coverage": 0.977,
+   "interior_px": 58517,
+   "spaces_complete": true
+  },
+  "bs_gymzaal_amersfoort/storey_0": {
+   "coverage": 1.0,
+   "interior_px": 66417,
+   "spaces_complete": true
+  },
+  "bs_molio/storey_2": {
+   "coverage": 0.828,
+   "interior_px": 5812,
+   "spaces_complete": true
+  },
+  "bs_molio/storey_4": {
+   "coverage": 0.921,
+   "interior_px": 5222,
+   "spaces_complete": true
+  },
+  "bs_molio/storey_5": {
+   "coverage": 0.921,
+   "interior_px": 5222,
+   "spaces_complete": true
+  },
+  "bs_molio/storey_7": {
+   "coverage": 0.921,
+   "interior_px": 5222,
+   "spaces_complete": true
+  },
+  "gni_project_1/storey_0": {
+   "coverage": 0.795,
+   "interior_px": 24186,
+   "spaces_complete": true
+  },
+  "gni_project_1/storey_1": {
+   "coverage": 0.963,
+   "interior_px": 129319,
+   "spaces_complete": true
+  },
+  "gni_project_1/storey_3": {
+   "coverage": 0.965,
+   "interior_px": 110296,
+   "spaces_complete": true
+  },
+  "gni_project_1/storey_4": {
+   "coverage": 0.967,
+   "interior_px": 148383,
+   "spaces_complete": true
+  },
+  "gni_project_4/storey_0": {
+   "coverage": 0.994,
+   "interior_px": 130316,
+   "spaces_complete": true
+  },
+  "gni_project_4/storey_2": {
+   "coverage": 0.321,
+   "interior_px": 137137,
+   "spaces_complete": false
+  },
+  "gni_project_4/storey_5": {
+   "coverage": 0.347,
+   "interior_px": 133974,
+   "spaces_complete": false
+  },
+  "gni_student_building/storey_2": {
+   "coverage": 0.951,
+   "interior_px": 41811,
+   "spaces_complete": true
+  },
+  "gni_student_building/storey_3": {
+   "coverage": 0.95,
+   "interior_px": 41815,
+   "spaces_complete": true
+  },
+  "schependomlaan/storey_1": {
+   "coverage": 0.074,
+   "interior_px": 194334,
+   "spaces_complete": false
+  },
+  "schependomlaan/storey_2": {
+   "coverage": 0.021,
+   "interior_px": 191269,
+   "spaces_complete": false
+  },
+  "schependomlaan/storey_3": {
+   "coverage": 0.034,
+   "interior_px": 131625,
+   "spaces_complete": false
+  },
+  "schependomlaan/storey_4": {
+   "coverage": 0.032,
+   "interior_px": 118519,
+   "spaces_complete": false
+  }
+ }
+}

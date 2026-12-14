@@ -1,0 +1,692 @@
+{
+ "_comment": "Building manifest of the independent rendered set X2 (drawn by code/l5/scripts/render_independent.py with the IFC library's SVG serializer). Storeys chosen by the rule of code/l5/scripts/select_independent_x2.py; the decision for every candidate is in the selection log named in 'selection_log'. Building ids carry the prefix x2_. 'group' is the reporting group: 'other source' for the buildings that pass the rule with the course exclusion, 'course' for the 2025 GNI course buildings.",
+ "selection_log": "data/independent_x2_selection_course.json",
+ "rule_floor_met": true,
+ "decision": "author decision",
+ "order": "rule-first",
+ "relaxation": {
+  "course_rule_left_out": true,
+  "thresholds": {
+   "walls": 10,
+   "doors": 1,
+   "windows": 1,
+   "spaces": 2
+  }
+ },
+ "buildings": [
+  {
+   "id": "x2_bimserver_4351",
+   "group": "other source",
+   "building_type": "residential",
+   "candidate": "ifcbench_4351",
+   "ifc_path": "external/holdout_candidates/ifcbench_4351/arc.ifc",
+   "ifc_sha1": "0bcc8965b265547432c811965fe4827b67957805",
+   "licence": "not stated per file (opensourceBIM BIMserver test files, GPL v3 repository file)",
+   "source": "'4351', unidentified Revit 2011 architecture model, BIMserver test files; copy in the ifc-bench dataset (projects/4351/arc.ifc)",
+   "origin": "software test file",
+   "storeys": [
+    {
+     "globalid": "0L$DY82en23vPAzQO9eOhb",
+     "name": "01 First Floor",
+     "storey_index": 0,
+     "walls": 35,
+     "doors": 11,
+     "windows": 1,
+     "spaces": 2,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_nbs_lakeside",
+   "group": "other source",
+   "building_type": "restaurant",
+   "candidate": "duraark_nbs_lakeside__NBS_LakesideRVT10_Arch",
+   "ifc_path": "external/holdout_candidates/duraark_nbs_lakeside/NBS_Lakeside/NBS_LakesideRVT10_Arch.ifc",
+   "ifc_sha1": "91cb4d861b1615b237b6bb4544c91f99b2f95b0d",
+   "licence": "not stated (DURAARK data repository: 'License varies')",
+   "source": "NBS Lakeside Restaurant (NBS National BIM Library demonstration model), DURAARK data repository, BuildingData/01_IFC/NBS_Lakeside_ifc.zip",
+   "origin": "vendor or publisher sample",
+   "storeys": [
+    {
+     "globalid": "1STpAIbeP4AA$7LudTlOjo",
+     "name": "GROUND FLOOR",
+     "storey_index": 3,
+     "walls": 36,
+     "doors": 40,
+     "windows": 51,
+     "spaces": 21,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_schultz_residence",
+   "group": "other source",
+   "building_type": "single-family house",
+   "candidate": "od_schultz_residence",
+   "ifc_path": "external/holdout_candidates/od_schultz_residence/Schultz_Residence.ifc",
+   "ifc_sha1": "ad2e27b89000095901f9efaae1f44483045dad94",
+   "licence": "not verified per repository (OpeningDesign project repository)",
+   "source": "OpeningDesign, Schultz Residence (GitHub)",
+   "origin": "practice",
+   "storeys": [
+    {
+     "globalid": "15vaR4ABfDARweT2F3uMd3",
+     "name": "3rd Floor",
+     "storey_index": 8,
+     "walls": 26,
+     "doors": 8,
+     "windows": 10,
+     "spaces": 3,
+     "scale": 100,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_samuel_macalister",
+   "group": "other source",
+   "building_type": "single-family house",
+   "candidate": "ifcbench_samuel_macalister_sample_house",
+   "ifc_path": "external/holdout_candidates/ifcbench_samuel_macalister_sample_house/arc.ifc",
+   "ifc_sha1": "b22784d3f10ad8656bbca70e5abbb5d701252d4b",
+   "licence": "not stated per file (Autodesk Revit sample project; GPL v3 repository file)",
+   "source": "Samuel Macalister sample house (Autodesk Revit basic sample project), opensourceBIM TestFiles; copy in the ifc-bench dataset",
+   "origin": "vendor or publisher sample",
+   "storeys": [
+    {
+     "globalid": "2jq$iCFr9Av90LExX7WQ3V",
+     "name": "Level 2",
+     "storey_index": 4,
+     "walls": 28,
+     "doors": 10,
+     "windows": 7,
+     "spaces": 8,
+     "scale": 100,
+     "view_rotation_deg": 37.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_162",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_162",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_162.ifc",
+   "ifc_sha1": "01cb089d279b79117b2e4fd1bc8120d62725f2ae",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "name": "Level 0",
+     "storey_index": 0,
+     "walls": 25,
+     "doors": 13,
+     "windows": 34,
+     "spaces": 11,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "name": "Level 1",
+     "storey_index": 1,
+     "walls": 27,
+     "doors": 10,
+     "windows": 33,
+     "spaces": 10,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "0GYJpLKvr2euOWV9ZApAk3",
+     "name": "Level 2",
+     "storey_index": 2,
+     "walls": 38,
+     "doors": 24,
+     "windows": 37,
+     "spaces": 23,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "0GYJpLKvr2euOWV9ZAp9UT",
+     "name": "Level 3",
+     "storey_index": 3,
+     "walls": 23,
+     "doors": 10,
+     "windows": 30,
+     "spaces": 8,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_10",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_10",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_10.ifc",
+   "ifc_sha1": "0a2cb75355241b832a5d43b997c4a6f60079c8ca",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "name": "L1",
+     "storey_index": 0,
+     "walls": 21,
+     "doors": 11,
+     "windows": 13,
+     "spaces": 7,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "1ZGO8hrFCHqw0v0026FpFv",
+     "name": "L2",
+     "storey_index": 1,
+     "walls": 22,
+     "doors": 7,
+     "windows": 16,
+     "spaces": 6,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_16",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_16",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_16.ifc",
+   "ifc_sha1": "0b84fec960c4a40199e69e09aeab30fcad79e676",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "name": "Level 0",
+     "storey_index": 0,
+     "walls": 30,
+     "doors": 20,
+     "windows": 14,
+     "spaces": 16,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "name": "Level 1",
+     "storey_index": 1,
+     "walls": 28,
+     "doors": 12,
+     "windows": 22,
+     "spaces": 14,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "1sBzYR_N14pRm_B3VVigCd",
+     "name": "Level 2",
+     "storey_index": 2,
+     "walls": 10,
+     "doors": 2,
+     "windows": 22,
+     "spaces": 4,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "1sBzYR_N14pRm_B3VVig8R",
+     "name": "Level 3",
+     "storey_index": 3,
+     "walls": 10,
+     "doors": 2,
+     "windows": 26,
+     "spaces": 4,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_175",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_175",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_175.ifc",
+   "ifc_sha1": "14ff1a42788f88b5f1913aa2130e073c4c802bab",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "name": "Ground Floor",
+     "storey_index": 0,
+     "walls": 56,
+     "doors": 20,
+     "windows": 14,
+     "spaces": 19,
+     "scale": 100,
+     "view_rotation_deg": 0.032
+    },
+    {
+     "globalid": "35jf78R8P2fRs_R7prRFge",
+     "name": "1st Floor",
+     "storey_index": 3,
+     "walls": 53,
+     "doors": 17,
+     "windows": 6,
+     "spaces": 19,
+     "scale": 100,
+     "view_rotation_deg": 0.037
+    },
+    {
+     "globalid": "2CaH3hXw54vPhaAfWlQMfO",
+     "name": "3rd Floor",
+     "storey_index": 9,
+     "walls": 48,
+     "doors": 17,
+     "windows": 12,
+     "spaces": 18,
+     "scale": 100,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "2LvkHTaJj8$vBpQYnuHqcK",
+     "name": "4th Floor",
+     "storey_index": 12,
+     "walls": 33,
+     "doors": 12,
+     "windows": 12,
+     "spaces": 12,
+     "scale": 100,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_45",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_45",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_45.ifc",
+   "ifc_sha1": "1578b30eab7e06d93c3d5142d890414ea07ffabe",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "13LV5dTeP3CAox54x56C1Z",
+     "name": "Groundfloor",
+     "storey_index": 0,
+     "walls": 25,
+     "doors": 13,
+     "windows": 24,
+     "spaces": 12,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "0kWfSd9l1F5hqE2TIsDduT",
+     "name": "Floor 1",
+     "storey_index": 1,
+     "walls": 29,
+     "doors": 9,
+     "windows": 23,
+     "spaces": 12,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "2Pj_HXSMj71wmyi8bqBebK",
+     "name": "Floor 2",
+     "storey_index": 2,
+     "walls": 26,
+     "doors": 13,
+     "windows": 29,
+     "spaces": 9,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "2Pj_HXSMj71wmyi8bqBegR",
+     "name": "Floor 3",
+     "storey_index": 3,
+     "walls": 27,
+     "doors": 13,
+     "windows": 29,
+     "spaces": 9,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_128",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_128",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_128.ifc",
+   "ifc_sha1": "16d23a0b169c340c2ce2d46a605ed1e05298a1c5",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "name": "Level 1",
+     "storey_index": 0,
+     "walls": 49,
+     "doors": 14,
+     "windows": 36,
+     "spaces": 12,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "name": "Level 2",
+     "storey_index": 1,
+     "walls": 48,
+     "doors": 12,
+     "windows": 36,
+     "spaces": 12,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "0kzU2tc9r3pBfgS7RUxuo4",
+     "name": "Level 5",
+     "storey_index": 4,
+     "walls": 55,
+     "doors": 12,
+     "windows": 40,
+     "spaces": 12,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_85",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_85",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_85.ifc",
+   "ifc_sha1": "1782ec1d7025af836751c8152af3a6b584631a1f",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "13LV5dTeP3CAox54x56C1Z",
+     "name": "Ground Floor",
+     "storey_index": 0,
+     "walls": 14,
+     "doors": 4,
+     "windows": 13,
+     "spaces": 4,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "0kWfSd9l1F5hqE2TIsDduT",
+     "name": "First Floor",
+     "storey_index": 1,
+     "walls": 30,
+     "doors": 10,
+     "windows": 17,
+     "spaces": 8,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "2QmM6SYF9Fjwu3dETmWVOC",
+     "name": "Second Floor",
+     "storey_index": 2,
+     "walls": 16,
+     "doors": 6,
+     "windows": 15,
+     "spaces": 6,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_147",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_147",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_147.ifc",
+   "ifc_sha1": "1ef2da74cfb902c3a247e8e9119de14c6f52013c",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "name": "0",
+     "storey_index": 0,
+     "walls": 17,
+     "doors": 10,
+     "windows": 26,
+     "spaces": 11,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "name": "1",
+     "storey_index": 1,
+     "walls": 17,
+     "doors": 9,
+     "windows": 27,
+     "spaces": 11,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "3ho$hGBOHEswI7Fa5rW7w2",
+     "name": "4",
+     "storey_index": 4,
+     "walls": 10,
+     "doors": 6,
+     "windows": 15,
+     "spaces": 7,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_3",
+   "group": "course",
+   "building_type": "not stated",
+   "candidate": "gni2025_model_3",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_3.ifc",
+   "ifc_sha1": "258c56ba17568818078e61cb2282e0c85362ad3f",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "name": "level 1",
+     "storey_index": 0,
+     "walls": 20,
+     "doors": 16,
+     "windows": 22,
+     "spaces": 4,
+     "scale": 100,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_52",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_52",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_52.ifc",
+   "ifc_sha1": "275284e52e21923fcb12484bfaebc83c740ce819",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "name": "L0",
+     "storey_index": 0,
+     "walls": 58,
+     "doors": 33,
+     "windows": 19,
+     "spaces": 14,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    },
+    {
+     "globalid": "1ZGO8hrFCHqw0v0026FpFv",
+     "name": "1",
+     "storey_index": 3,
+     "walls": 28,
+     "doors": 13,
+     "windows": 19,
+     "spaces": 12,
+     "scale": 200,
+     "view_rotation_deg": 0.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_139",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_139",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_139.ifc",
+   "ifc_sha1": "2981575981084bae1c4b6bca64824f17d1f495e0",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "15Z0v90RiHrPC20026FoKR",
+     "name": "Level 1",
+     "storey_index": 1,
+     "walls": 23,
+     "doors": 10,
+     "windows": 63,
+     "spaces": 9,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_140",
+   "group": "course",
+   "building_type": "not stated",
+   "candidate": "gni2025_model_140",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_140.ifc",
+   "ifc_sha1": "364d654369da1a66724645ad540cfa4f1c9d2cdb",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "name": "L1",
+     "storey_index": 0,
+     "walls": 45,
+     "doors": 43,
+     "windows": 33,
+     "spaces": 33,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_46",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_46",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_46.ifc",
+   "ifc_sha1": "3779407c3266081ae3b56e5f7fe8434188f3fdbf",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "2JF4e6axWHqu3u0C1FZlmi",
+     "name": "L1",
+     "storey_index": 0,
+     "walls": 14,
+     "doors": 8,
+     "windows": 11,
+     "spaces": 10,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "1ZGO8hrFCHqw0v0026FpFv",
+     "name": "L2",
+     "storey_index": 1,
+     "walls": 14,
+     "doors": 4,
+     "windows": 12,
+     "spaces": 10,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    },
+    {
+     "globalid": "0UnSbxI8X25x$DkH0iqo4F",
+     "name": "L4",
+     "storey_index": 3,
+     "walls": 15,
+     "doors": 3,
+     "windows": 12,
+     "spaces": 10,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  },
+  {
+   "id": "x2_gni2025_model_123",
+   "group": "course",
+   "building_type": "office",
+   "candidate": "gni2025_model_123",
+   "ifc_path": "corpus/gni/IFC-models/2025_BIMfundamentals/model_123.ifc",
+   "ifc_sha1": "389d40542e7d2d879d8c6b69411868349f9fc325",
+   "licence": "CC BY 4.0 (GNI BIM dataset LICENSE and README)",
+   "source": "TUM GNI BIM Dataset, 2025_BIMfundamentals",
+   "origin": "coursework",
+   "storeys": [
+    {
+     "globalid": "3Zu5Bv0LOHrPC10026FoQQ",
+     "name": "Ground Floor",
+     "storey_index": 0,
+     "walls": 15,
+     "doors": 3,
+     "windows": 8,
+     "spaces": 2,
+     "scale": 100,
+     "view_rotation_deg": 90.0
+    }
+   ]
+  }
+ ]
+}

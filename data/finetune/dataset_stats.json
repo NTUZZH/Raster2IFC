@@ -1,0 +1,86 @@
+{
+ "tasks": [
+  "trace",
+  "detect"
+ ],
+ "n_val_plans": 50,
+ "n_train_plans": 950,
+ "train": {
+  "conversations": 1900,
+  "plans_with_record": 950,
+  "plans_without_record": []
+ },
+ "val": {
+  "conversations": 100,
+  "plans_with_record": 50,
+  "plans_without_record": []
+ },
+ "tokens_train": {
+  "image_tokens": 961,
+  "image_grid_thw": [
+   1,
+   62,
+   62
+  ],
+  "trace": {
+   "n": 950,
+   "prompt_mean": 2009.8,
+   "prompt_max": 2779,
+   "reply_mean": 2763.8,
+   "reply_median": 2297,
+   "reply_p95": 5586,
+   "reply_max": 26565,
+   "total_mean": 4773.6,
+   "total_max": 29344,
+   "total_tokens": 4534883,
+   "reply_tokens": 2625564
+  },
+  "detect": {
+   "n": 950,
+   "prompt_mean": 1406.0,
+   "prompt_max": 1407,
+   "reply_mean": 219.5,
+   "reply_median": 199,
+   "reply_p95": 390,
+   "reply_max": 1042,
+   "total_mean": 1625.5,
+   "total_max": 2448,
+   "total_tokens": 1544185,
+   "reply_tokens": 208480
+  }
+ },
+ "tokens_val": {
+  "image_tokens": 961,
+  "image_grid_thw": [
+   1,
+   62,
+   62
+  ],
+  "trace": {
+   "n": 50,
+   "prompt_mean": 2003.2,
+   "prompt_max": 2162,
+   "reply_mean": 2618.6,
+   "reply_median": 2213,
+   "reply_p95": 5093,
+   "reply_max": 6362,
+   "total_mean": 4621.8,
+   "total_max": 8503,
+   "total_tokens": 231091,
+   "reply_tokens": 130929
+  },
+  "detect": {
+   "n": 50,
+   "prompt_mean": 1406.0,
+   "prompt_max": 1407,
+   "reply_mean": 211.5,
+   "reply_median": 203,
+   "reply_p95": 344,
+   "reply_max": 382,
+   "total_mean": 1617.6,
+   "total_max": 1788,
+   "total_tokens": 80878,
+   "reply_tokens": 10577
+  }
+ }
+}

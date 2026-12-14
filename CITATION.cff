@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or the test drawings, please cite the article below."
+title: "Raster2IFC"
+type: software
+license: MIT
+repository-code: "https://github.com/NTUZZH/Raster2IFC"
+authors:
+  - family-names: Zhang
+    given-names: Ziheng
+  - family-names: Chen
+    given-names: Yijing
+  - family-names: Zhang
+    given-names: Wei
+preferred-citation:
+  type: article
+  title: "Raster2IFC: 2D-to-3D reconstruction of IFC models from raster floor plans through vision-language interpretation and geometric measurement"
+  authors:
+    - family-names: Zhang
+      given-names: Ziheng
+    - family-names: Chen
+      given-names: Yijing
+    - family-names: Zhang
+      given-names: Wei
+  year: 2026

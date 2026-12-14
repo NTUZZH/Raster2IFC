@@ -1,0 +1,9 @@
+This image is a crop of an architectural floor plan, {W} x {H} pixels, origin at the top-left corner, x to the right and y downwards. {SCALEHINT} The translucent red overlay with thin red outlines is the current automatic tracing of the WALLS and COLUMNS of this plan (thick dark, grey, solid or hatched wall bands, thin glazed facade strips, railings along balconies, terraces and stair openings, and columns). Door openings, windows, furniture, fixtures, dimensions, grid lines and text are not walls.
+
+Compare the red overlay with the drawing underneath and find where it is wrong.
+- sign "+": a wall band, railing or column is missing here, or the red band is too thin, too short or offset from the drawn band.
+- sign "-": red covers something that is not a wall here (a door opening, a window, furniture, text, a room interior), or the red band is too thick.
+Give at most 12 boxes, each at least 40 pixels wide and high, ordered by importance. Each box should enclose the whole error and little else. If the overlay is already correct everywhere, return an empty list.
+
+Reply with one JSON object and nothing else:
+{"focus": [{"sign": "+", "box": [x0, y0, x1, y1], "reason": "..."}]}

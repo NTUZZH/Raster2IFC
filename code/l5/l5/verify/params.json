@@ -1,0 +1,127 @@
+{
+ "version": "verify-params-v1",
+ "ink": {
+  "local_block": {"value": 41, "note": "px, side of the local-mean window of the faint-stroke term; K3"},
+  "local_drop": {"value": 40, "note": "grey levels below the local mean that count as ink (faint scanned strokes); K3"},
+  "local_max": {"value": 215, "note": "the local term only applies below this grey value; K3"},
+  "close_k": {"value": 1.0, "note": "2-D closing square, x stroke width (at least 3 px), bridges hatching inside bands; K3"},
+  "close_outline_drafting": {"value": 0.5, "note": "drafting: closing square = this x outline px (at least 3); the sheet stroke estimate (8 px on thin-wall sheets) closed 1:300 door symbols into solid wall (dev round trip)"},
+  "faint_drop": {"value": 12, "note": "grey levels below the local mean for the door-arc map (pale arcs); K3"},
+  "faint_max": {"value": 240, "note": "the faint term only applies below this grey value; K3"}
+ },
+ "wall": {
+  "station_step": {"value": 2.0, "note": "px between stations along the wall; K3"},
+  "step_n": {"value": 0.5, "note": "px, sampling step across the wall; K3"},
+  "close1d": {"value": 0.4, "note": "1-D closing across the wall, x t (two outlines of an unfilled band read as one); K3"},
+  "margin_min": {"value": 4.0, "note": "profile reach beyond the band, px (at least); K3"},
+  "margin_frac": {"value": 0.75, "note": "profile reach beyond the band, x t; K3"},
+  "station_agree": {"value": 0.5, "note": "a station supports the wall when drawn and predicted band IoU reaches this; K3"},
+  "merge_tol": {"value": 0.15, "note": "ink runs within this share of t outside the band edge belong to the band; K3"},
+  "ambig_share": {"value": 0.2, "note": "fewer stations than this share with a closed drawn band -> all stations used; K3"},
+  "out_gap": {"value": 1.5, "note": "px between the band edge and the overrun strip (reported only); K3"},
+  "out_w_frac": {"value": 0.3, "note": "overrun strip width, x t; K3"},
+  "out_w_min": {"value": 2.0, "note": "overrun strip width lower clip, px; K3"},
+  "out_w_max": {"value": 6.0, "note": "overrun strip width upper clip, px; K3"},
+  "out_fill": {"value": 0.6, "note": "a strip is ink when this share of its samples is ink; K3"},
+  "thick_ratio": {"value": 0.67, "note": "drawn band narrower than this x t and centred -> suspect_thickness (model too thick); K3"},
+  "thin_ratio": {"value": 1.5, "note": "drawn band wider than this x t -> suspect_thickness (model too thin); K3"},
+  "centred_frac": {"value": 0.25, "note": "the too-thick reading needs the drawn centre within this x t of the axis; K3"},
+  "line_lw": {"value": 2.0, "note": "a drawn band no wider than this many stroke widths is one line -> unsupported; K3"},
+  "ink_any": {"value": 0.15, "note": "a station has ink when this share of the band is ink; K3"},
+  "ink_any_drafting": {"value": 0.05, "note": "drafting: the same; tier0 bands are two outlines around white (dev round trip)"},
+  "line_frac_drafting": {"value": 0.75, "note": "drafting: a drawn band no wider than this x outline px is one line; thin walls at 1:200-1:300 are two merged outlines (about 2 outline widths), which the K3 rule (2 sheet stroke widths) called single lines (dev round trip)"},
+  "paper_share": {"value": 0.5, "note": "unsupported when at least this share of the stations has no ink; K3"},
+  "thick_always": {"value": true, "note": "apply the too-thick reading at any support (K3 applied it only below support_min, so a band predicted at 2x the drawn width, station IoU exactly 0.5, passed); new in l5"},
+  "thin_always": {"value": false, "note": "the too-thin reading stays below support_min only (at any support it added about 25 false flags on pilot10: merged neighbouring lines widen the drawn band)"},
+  "curtain_ends_drafting": {"value": true, "note": "drafting: a curtain wall whose band is empty is supported when ink fills the band at curtain_end_share of the stations within one drawn thickness of each end (the renderer cuts some curtain walls only at their end mullions; dev round trip, gni storey 3, two walls)"},
+  "curtain_end_share": {"value": 0.25, "note": "drafting: share of the end stations (1 px apart over one drawn thickness) that must carry ink at each end; the end mullion boxes are about 3 px long at 1:200 and 1:300 (dev round trip)"},
+  "curtain_presence_drafting": {"value": true, "note": "drafting: a curtain wall is drawn as a thin line with mullion boxes, so it is checked for ink presence in the band at support_min of the stations, not for band agreement (dev round trip, gni)"},
+  "support_min": {"value": 0.7, "note": "MAIN THRESHOLD: supported when the share of agreeing stations reaches this; K3"}
+ },
+ "offset": {
+  "min_px": {"value": 2.0, "note": "axis-offset test: a station is off when the drawn band centre is more than max(min_px, frac t) from the axis (guidance 4.4 c)"},
+  "frac_drafting": {"value": 0.25, "note": "frac on drafting sheets (guidance 4.4 c); there the test reads the outline strokes at the two predicted faces"},
+  "share_drafting": {"value": 0.5, "note": "suspect_position when more than this share of the stations with strokes is off, drafting (guidance 4.4 c)"},
+  "frac_scan": {"value": 0.35, "note": "frac on scans; set on pilot10 (post hoc): at 0.25 / 0.5 the test added 28 wall flags of which 8 wrong (precision 0.67 -> 0.57)"},
+  "share_scan": {"value": 0.9, "note": "share on scans; set on pilot10 with frac_scan (post hoc), keeps wall precision, recall and false-flag rate within 0.05 of K3"},
+  "min_stations": {"value": 5, "note": "the test needs at least this many measured stations"},
+  "merged_frac": {"value": 0.0, "note": "drafting: walls with t below this x outline px are always read as one merged stroke run; 0 = decided per station (fewer than two strokes near the band), since thin 1:200 walls still show two strokes (dev round trip)"},
+  "hidden_pad": {"value": 1.5, "note": "drafting: a face point within this many px of another wall's or opening's band is a shared face, not drawn, and not tested (dev round trip: touching walls)"}
+ },
+ "opening": {
+  "open_solid": {"value": 0.85, "note": "an opening station is solid wall when this share of the band is ink; K3"},
+  "solid_share": {"value": 0.5, "note": "wall continues through the opening when this share of stations is solid -> suspect_position; K3"},
+  "solid_raw_drafting": {"value": true, "note": "drafting: the wall-continues test reads the raw ink, not the closed map (the closing fills the 1 px gaps of window symbols in thin 1:200 walls; dev round trip)"},
+  "solid_share_drafting": {"value": 0.75, "note": "drafting: the same; tier1 tag-leader dots (filled discs) cover about half of a 1:300 opening (dev round trip)"},
+  "jamb_depth": {"value": 1.0, "note": "jamb look-ahead beyond each end, x t (+2 px, at most half the opening); K3"},
+  "jamb_fill": {"value": 0.7, "note": "a jamb station is wall band when this share of the band is ink; K3"},
+  "continue_corr": {"value": 0.8, "note": "profile past an open end correlating with the inside -> note only; K3"},
+  "jamb_ratio_lo": {"value": 0.5, "note": "drawn wall width at the ends / opening thickness below this -> suspect_thickness; K3"},
+  "jamb_ratio_hi": {"value": 2.0, "note": "upper bound of drawn wall width at the ends / opening thickness -> suspect_thickness; K3"},
+  "min_len": {"value": 4.0, "note": "openings shorter than this many px are degenerate -> unsupported; K3"}
+ },
+ "door": {
+  "arc_min": {"value": 0.5, "note": "MAIN THRESHOLD: a swing arc is present when the arc score reaches this; K3"},
+  "arc_min_drafting": {"value": 0.4, "note": "MAIN THRESHOLD in drafting mode. With the host-band exclusion (exclude_band_drafting), doors moved along their wall onto plain wall pass at 0.4 in 22 % (clean), 21 % (photocopy) and 27 % (printscan) of cases, against 19 %, 23 % and 32 % for the K3 rule at 0.5 without the exclusion; the true doors of the photocopy dev sheets pass at 98 % (96 % at 0.5), where the 0.13 mm swing line breaks up (dev round trip)"},
+  "arc_r_lo": {"value": 0.7, "note": "single-leaf arc radius range, x opening width (lower); K3"},
+  "arc_r_hi": {"value": 1.1, "note": "single-leaf arc radius range, x opening width (upper); K3"},
+  "arc_r2_lo": {"value": 0.35, "note": "double-leaf arc radius range, x opening width (lower); K3"},
+  "arc_r2_hi": {"value": 0.56, "note": "double-leaf arc radius range, x opening width (upper); K3"},
+  "arc_deg_lo": {"value": 15, "note": "ray angles of the arc test, degrees from the wall (lower); K3"},
+  "arc_deg_hi": {"value": 75, "note": "ray angles of the arc test (upper); K3"},
+  "hinge_offsets_scan": {"value": [0.0], "note": "arc ring centres moved towards the swing side by k x drawn thickness, scans: on the axis only (K3)"},
+  "hinge_offsets_drafting": {"value": [0.0, 0.5], "note": "drafting: also on the wall face, where the renderer puts the hinge (set on the schependomlaan development round trip)"},
+  "exclude_band_scan": {"value": false, "note": "scans: ring samples on the host wall band count (K3)"},
+  "exclude_band_drafting": {"value": true, "note": "drafting: ring samples within t/2 + band_pad of the door axis are the host wall's own band, not arc evidence (dev round trip: doors moved along their wall onto plain wall scored a median 0.57 because the low-angle rays hit the wall band at 1:200-1:300)"},
+  "edge_parallel_deg": {"value": 10.0, "note": "per-edge rule: an edge within this many degrees of a wall direction of the plan is not flagged (0 = off). On the ground-truth round trip the bs_duplex storey 2 hallway has two long edges along the undrawn boundary of the stair void (2 false flags on all 18 of its sheets); the rule keeps edges that cut across the building's wall directions"},
+  "band_pad": {"value": 1.0, "note": "px added to the half drawn thickness for the band exclusion"},
+  "min_rays_share": {"value": 0.34, "note": "a ring radius is scored only when at least this share of its rays has a sample outside the band"}
+ },
+ "window": {
+  "line_max": {"value": 0.5, "note": "a glazing line is narrower than this x t (or 2.5 stroke widths); K3"},
+  "lines_lo": {"value": 1, "note": "fewest thin lines across a window profile; K3"},
+  "glass_test_drafting": {"value": true, "note": "drafting: the window pattern is the glazing ink at the axis (see glass_mm); the K3 line count passed 80-98 % of windows moved along their wall onto plain wall on the dev sheets, because a drafted wall is itself two thin lines; the glazing test passes 0-36 % of them at 1:100 and 62-76 % at 1:200-1:300 (thin walls, where the outline strokes cover the axis), and 98-100 % of the true windows (dev round trip)"},
+  "glass_mm": {"value": 0.25, "note": "renderer glazing line weight, paper mm"},
+  "glass_pad": {"value": 1.0, "note": "px added to the glazing zone half-width"},
+  "merged_extra_px": {"value": 2.0, "note": "drafting: no ink run across the window may be wider than the drawn band plus this many px (the glazing lines merge with the frame and the wall face strokes in thin walls and at 1:300, so one run is allowed; dev round trip, gni 1:300)"},
+  "continues_needs_no_glazing_drafting": {"value": true, "note": "drafting: 'wall continues through the opening' is dropped when the glazing pattern is supported (a window frame narrower than the wall leaves the wall's face stroke visible across the opening, so the band reads solid; dev round trip, gni, two windows per storey)"},
+  "lines_hi": {"value": 6, "note": "most thin lines across a window profile; K3"},
+  "support_min": {"value": 0.5, "note": "MAIN THRESHOLD: share of profiles with the thin-line pattern; K3"}
+ },
+ "room": {
+  "step": {"value": 3.0, "note": "px between perimeter stations; K3"},
+  "edge_out": {"value": 3.0, "note": "px outside the polygon searched for ink (and 1 px inside); K3"},
+  "edge_min": {"value": 0.6, "note": "MAIN THRESHOLD: share of the perimeter on ink; K3"},
+  "edge_rule": {"value": true, "note": "per-edge rule: a polygon edge longer than edge_len_t x the plan's median drawn wall thickness with under edge_share_min of its stations on ink (within edge_out px) makes the room suspect_position, and the evidence names the edge (weak_edges); a room with one long diagonal edge across it cleared the perimeter share (0.75 against 0.6)"},
+  "edge_len_t": {"value": 2.0, "note": "edges shorter than this x the median drawn wall thickness are not tested on their own"},
+  "edge_share_min": {"value": 0.5, "note": "least share of an edge's stations on ink"},
+  "edge_parallel_deg": {"value": 10.0, "note": "per-edge rule: an edge within this many degrees of a wall direction of the plan is not flagged (0 = off). On the ground-truth round trip the bs_duplex storey 2 hallway has two long edges along the undrawn boundary of the stair void (2 false flags on all 18 of its sheets); the rule keeps edges that cut across the building's wall directions"},
+  "band_pad": {"value": 1.0, "note": "per-edge rule: stations inside the plan's wall and column bands (drawn thickness, buffered by this many px) count as on ink. Without it, room edges along curtain walls (one thin line on the axis) or on wall axes in unfilled tier0 bands failed on correct rooms"},
+  "wall_len": {"value": 0.5, "note": "note wall-like ink inside longer than this x sqrt(area) (reported only); K3"},
+  "shared_edge_px_drafting": {"value": 3.0, "note": "drafting: perimeter stations within this many px of another room's boundary count as on ink (undrawn space separations; dev round trip)"},
+  "shared_edge_px_scan": {"value": 0.0, "note": "scans: off, as in K3"},
+  "named_share": {"value": 0.5, "note": "unnamed indoor rooms are flagged only when at least this share of indoor rooms carries a name and the detect labels are given (without labels there is no evidence that a name is printed; l5); K3"}
+ },
+ "column": {
+  "fill_min": {"value": 0.5, "note": "MAIN THRESHOLD: max(interior ink share, perimeter-on-ink share) of a column; new in l5 (K3 did not check columns)"}
+ },
+ "unexplained": {
+  "text_max_m": {"value": 0.35, "note": "ink components smaller than this (metres) and off the wall bands are text-like; K3"},
+  "text_max_lw": {"value": 10.0, "note": "or smaller than this many stroke widths; K3"},
+  "cover_pad": {"value": 3.0, "note": "px around predicted elements that explain ink; K3"},
+  "miss_len": {"value": 2.0, "note": "a missed box is at least this x median wall thickness long; K3"},
+  "miss_area": {"value": 2.0, "note": "and at least this x its square in area; K3"}
+ },
+ "drafting": {
+  "outline_mm": {"value": 0.50, "note": "renderer cut-wall outline weight, paper mm; drawn band = thickness + outline"},
+  "thin_mm": {"value": 0.18, "note": "renderer weight of walls below the cut plane and of curtain walls, paper mm; their drawn band = thickness + this (dev round trip: 18 below-cut walls on gni 1:300 read as too thick against the 0.5 mm outline)"},
+  "default_dpi": {"value": 300, "note": "sheet resolution assumed when unknown, dots per inch"}
+ },
+ "sweep": {
+  "wall": {"value": [0.6, 0.8], "note": "trade-off thresholds on the wall score besides support_min"},
+  "door": {"value": [0.3, 0.7], "note": "trade-off thresholds on the door arc score besides arc_min"},
+  "window": {"value": [0.3, 0.7], "note": "trade-off thresholds on the window pattern share besides support_min"},
+  "room": {"value": [0.5, 0.7], "note": "trade-off thresholds on the room perimeter share besides edge_min"},
+  "column": {"value": [0.3, 0.7], "note": "trade-off thresholds on the column score besides fill_min"}
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "rule": "space-completeness rule as in data/rendered_holdout/rendered_quality.json, on the clean label of each storey's single tier and scale (written by code/l5/scripts/independent_check.py)",
+ "storeys": {
+  "fojab_landsarkivet/storey_23": {
+   "coverage": 0.98,
+   "interior_px": 89417,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "fojab_landsarkivet/storey_32": {
+   "coverage": 0.984,
+   "interior_px": 82223,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "fojab_landsarkivet/storey_41": {
+   "coverage": 0.943,
+   "interior_px": 37396,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "fojab_landsarkivet/storey_8": {
+   "coverage": 0.989,
+   "interior_px": 255990,
+   "spaces_complete": true,
+   "label": "tier0/100/clean"
+  },
+  "hitos_tromso/storey_2": {
+   "coverage": 0.965,
+   "interior_px": 142411,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "hitos_tromso/storey_5": {
+   "coverage": 0.971,
+   "interior_px": 44830,
+   "spaces_complete": true,
+   "label": "tier1/200/clean"
+  },
+  "kit_niedriha/storey_1": {
+   "coverage": 0.999,
+   "interior_px": 47638,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  },
+  "kit_niedriha/storey_2": {
+   "coverage": 0.999,
+   "interior_px": 37743,
+   "spaces_complete": true,
+   "label": "tier1/100/clean"
+  }
+ }
+}
